@@ -1,0 +1,24 @@
+# Digital Image Processing (DIP) Preprocessing Configuration
+preprocessing:
+  target_size: [512, 512]
+  methods:
+    - name: "original"
+      description: "Unmodified raw grayscale image"
+    - name: "direct_resize"
+      description: "Direct bilinear resize without aspect ratio preservation"
+    - name: "letterbox"
+      description: "Aspect-ratio preserving resize with symmetric zero-padding"
+      pad_value: 0
+    - name: "intensity_normalized"
+      description: "Min-Max or Z-score normalization"
+      norm_type: "z_score"
+    - name: "clahe"
+      description: "Contrast Limited Adaptive Histogram Equalization"
+      clip_limit: 2.0
+      tile_grid_size: [8, 8]
+    - name: "denoised"
+      description: "Bilateral filtering for edge-preserving noise reduction"
+      d: 5
+      sigma_color: 50
+      sigma_space: 50
+  output_dir: "outputs/preprocessing"

@@ -1,0 +1,35 @@
+# Secure_MIP Research Project Dependencies
+
+# Core Scientific Computing & Data Analysis
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+scikit-learn>=1.2.0
+
+# Computer Vision & Digital Image Processing (DIP)
+opencv-python>=4.8.0
+Pillow>=10.0.0
+scikit-image>=0.21.0
+
+# Deep Learning (PyTorch)
+torch>=2.0.0
+torchvision>=0.15.0
+torchxrayvision>=1.2.0
+
+# Optimization (COMA)
+optuna>=3.2.0
+
+# Computer Networks & Cryptography (CN)
+cryptography>=41.0.0
+
+# GUI & Workstation
+customtkinter>=5.2.0
+
+# Workflow, Config & Testing
+PyYAML>=6.0
+kaggle>=1.5.13
+requests>=2.31.0
+pytest>=7.4.0
+tqdm>=4.65.0

@@ -1,0 +1,28 @@
+# Dataset Acquisition and Audit Configuration
+dataset:
+  source:
+    kaggle_id: "paultimothymooney/chest-xray-pneumonia"
+    expected_image_count: 5800
+  paths:
+    raw_dir: "data/raw"
+    corrected_dir: "data/corrected"
+    manifests_dir: "data/manifests"
+    audit_output_dir: "outputs/dataset_audit"
+  audit:
+    check_integrity: true
+    check_duplicates_sha256: true
+    check_perceptual_hash: true
+    phash_threshold: 4
+    detect_leakage: true
+    intensity_checks:
+      min_std: 5.0
+      dark_threshold: 10.0
+      bright_threshold: 245.0
+  split:
+    ratios:
+      train: 0.70
+      val: 0.15
+      test: 0.15
+    random_seed: 42
+    stratify: true
+    freeze_manifest: true

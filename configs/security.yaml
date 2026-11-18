@@ -1,0 +1,39 @@
+# Computer Networks (CN) & Security Configuration
+security:
+  network:
+    host: "127.0.0.1"
+    port: 9999
+    timeout_seconds: 10.0
+    buffer_size: 4096
+    protocol_version: "MIP-SEC-v1.0"
+  cryptography:
+    symmetric_cipher: "AES-256-GCM"
+    asymmetric_signature: "Ed25519"
+    integrity_digest: "SHA-256"
+    watermark_hmac: "HMAC-SHA256"
+    replay_window_seconds: 300
+    nonce_length_bytes: 12
+    tag_length_bytes: 16
+  watermark:
+    technique: "LSB_fragile"
+    block_size: 8
+    bit_plane: 0
+    tamper_heatmap: true
+    localization_threshold: 0.0
+  quarantine:
+    quarantine_dir: "data/quarantine"
+    audit_log_path: "logs/security_audit.log"
+    preserve_evidence: true
+  attacks:
+    test_suite:
+      - "ciphertext_tampering"
+      - "header_tampering"
+      - "invalid_signature"
+      - "unknown_sender"
+      - "replay_attack"
+      - "pixel_modification"
+      - "watermark_tampering"
+      - "frame_truncation"
+      - "malformed_frame"
+      - "invalid_nonce"
+  output_dir: "outputs/security"

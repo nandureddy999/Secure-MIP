@@ -1,0 +1,61 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments and IDE
+.env
+.env.local
+.venv/
+env/
+venv/
+ENV/
+.idea/
+.vscode/
+*.swp
+
+# Datasets and Large Data Files (Do not commit to Git)
+data/raw/*
+data/corrected/*
+data/processed/*
+data/quarantine/*
+!data/raw/.gitkeep
+!data/corrected/.gitkeep
+!data/processed/.gitkeep
+!data/quarantine/.gitkeep
+*.zip
+*.tar.gz
+*.tgz
+*.bin
+
+# Model Checkpoints and Large Artifacts
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.weights
+*.h5
+
+# Logs and Task Runs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Sensitive Credentials and Keys
+kaggle.json
+*.pem
+*.key
+*.pub
+private_key.bin
+watermark_key.bin
+
+# OS specific files
+Thumbs.db
+Desktop.ini
+.DS_Store
+powershell.cmd

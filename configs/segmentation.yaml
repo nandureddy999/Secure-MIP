@@ -1,0 +1,33 @@
+# U-Net Lung Segmentation Configuration
+segmentation:
+  model:
+    architecture: "UNet_ResNet50"
+    source: "torchxrayvision"
+    pretrained_weights: "default"
+    fallback_architecture: "custom_unet"
+    input_size: [512, 512]
+  postprocessing_variants:
+    m0:
+      name: "raw"
+      description: "Direct sigmoid output thresholded at 0.5"
+      threshold: 0.5
+    m1:
+      name: "connected_components"
+      description: "Hole-filling and two largest connected components extraction"
+      min_component_ratio: 0.05
+    m2:
+      name: "morphological_closing"
+      description: "M1 plus morphological closing with elliptical structuring element"
+      closing_radius: 5
+  mask_options:
+    convex_hull: false
+    dilation_kernel_size: 3
+    soft_mask: false
+    outside_intensity: 0.0
+    lung_crop: false
+    fallback_to_original_on_failure: true
+  quality_metrics:
+    min_lung_area_ratio: 0.10
+    max_lung_area_ratio: 0.65
+    max_asymmetry_ratio: 3.5
+  output_dir: "outputs/segmentation"

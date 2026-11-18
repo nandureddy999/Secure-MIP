@@ -1,0 +1,49 @@
+# ResNet50 Pneumonia Classification Configuration
+classification:
+  model:
+    architecture: "resnet50"
+    pretrained: true
+    weights: "IMAGENET1K_V2"
+    num_classes: 2
+    dropout_rate: 0.3
+    freeze_strategy: "layer4_and_fc"  # Options: linear_probe, layer4_and_fc, full_finetune
+  experiments:
+    exp_a:
+      name: "original_resnet50"
+      description: "Direct resized original images + ResNet50"
+      input_type: "original"
+    exp_b:
+      name: "preprocessed_resnet50"
+      description: "Letterboxed + CLAHE preprocessed images + ResNet50"
+      input_type: "preprocessed"
+    exp_c:
+      name: "segmented_resnet50"
+      description: "U-Net segmented lungs + ResNet50"
+      input_type: "segmented"
+  training:
+    epochs: 15
+    batch_size: 16
+    learning_rate: 0.0001
+    weight_decay: 0.0001
+    optimizer: "adamw"
+    lr_scheduler: "cosine"
+    early_stopping_patience: 5
+    label_smoothing: 0.05
+    class_weights: "balanced"
+    random_seeds: [42, 43, 44]
+  evaluation:
+    primary_metric: "mcc"
+    threshold_metric: "f1_macro"
+    metrics:
+      - "accuracy"
+      - "balanced_accuracy"
+      - "precision"
+      - "recall"
+      - "specificity"
+      - "f1_score"
+      - "mcc"
+      - "roc_auc"
+      - "pr_auc"
+      - "confusion_matrix"
+  output_dir: "outputs/classification"
+  checkpoint_dir: "checkpoints"
