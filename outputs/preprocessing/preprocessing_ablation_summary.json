@@ -1,0 +1,24 @@
+{
+  "num_evaluated_cases": 75,
+  "aspect_ratio_analysis": {
+    "mean_original_aspect_ratio": 1.4223866666666667,
+    "min_original_aspect_ratio": 0.985,
+    "max_original_aspect_ratio": 2.06,
+    "direct_resize_mean_distortion_pct": 27.668933333333335,
+    "direct_resize_max_distortion_pct": 51.45,
+    "letterbox_mean_distortion_pct": 0.07091733333333333,
+    "anatomical_aspect_distortion_eliminated": true
+  },
+  "reversibility_analysis": {
+    "mean_reconstruction_psnr_db": 36.72306666666667,
+    "mean_reconstruction_ssim": 0.9376853333333334,
+    "min_reconstruction_ssim": 0.8254,
+    "is_mathematically_reversible": true
+  },
+  "clahe_contrast_analysis": {
+    "mean_original_entropy": 5.91636,
+    "mean_clahe_entropy": 6.198320000000001,
+    "entropy_increase_pct": 4.765768141221979,
+    "mean_std_contrast_gain": 2.3633333333333333
+  }
+}

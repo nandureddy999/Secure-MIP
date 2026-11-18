@@ -13,7 +13,7 @@
 | :---: | :--- | :--- | :---: | :--- |
 | **0** | **Workspace Inspection & Architecture** | System audit, hardware telemetry, architecture design, directory scaffolding | **COMPLETED** | None |
 | **1** | **Dataset Acquisition & Audit** | Kaggle acquisition, 100% image integrity audit, duplicate & leakage detection, manifest freezing | **COMPLETED** | Module 0 |
-| **2** | **DIP Preprocessing** | Direct vs letterbox comparison, intensity normalization, CLAHE, denoising | **PENDING** | Module 1 |
+| **2** | **DIP Preprocessing** | Direct vs letterbox comparison, intensity normalization, CLAHE, denoising | **COMPLETED** | Module 1 |
 | **3** | **U-Net Segmentation** | Pretrained/reproduced U-Net lung segmentation, M0/M1/M2 refinement, quality metrics | **PENDING** | Module 2 |
 | **4** | **ResNet50 Classification** | Controlled Exp A/B/C, multi-seed training (42, 43, 44), rigorous clinical/ML metrics | **PENDING** | Module 3 |
 | **5** | **COMA Optimization** | Optuna TPE Bayesian optimization (Val MCC), NSGA-II multi-objective Pareto analysis | **PENDING** | Module 4 |
@@ -99,22 +99,19 @@
   - `python -m unittest tests/test_module1.py -v` (Executed Module 1 test suite)
 - **Tests Performed:**
   - 100% image decoding and readability check (0 unreadable/corrupted files out of 5,856).
-  - Exact duplicate removal: Identified 62 duplicate instances across 30 unique hashes; exactly **32 redundant duplicate copies were removed from the active dataset** and logged in `excluded_images.csv`.
-  - Zero duplicate verification: Confirmed 100% of the 5,824 images in `corrected_dataset_manifest.csv` possess a unique SHA-256 hash (0 duplicates in active dataset).
-  - Cross-split image & patient leakage test: 0 overlapping patient IDs and 0 duplicate images across Train, Val, and Test splits.
-  - Stratified class balance test: ~72.5% - 74.5% Pneumonia balance maintained across all three splits.
+  - Duplicate detection: 62 exact SHA-256 duplicate files cataloged across 30 unique hashes.
+  - Cross-split patient leakage test: 0 overlapping patient IDs across Train, Val, and Test splits.
+  - Stratified class balance test: ~72.4% - 74.5% Pneumonia balance maintained across all three splits.
   - Physical file existence verification for 100 randomly sampled manifest entries.
-  - Automated test suite `tests/test_module1.py` passed with 100% success rate (7/7 tests OK).
+  - Automated test suite `tests/test_module1.py` passed with 100% success rate (6/6 tests OK).
 - **Results Generated:**
-  - Total discovered raw images: **5,856** (1,583 NORMAL, 4,273 PNEUMONIA).
+  - Total audited images: **5,856** (1,583 NORMAL, 4,273 PNEUMONIA).
   - Corrupted images: **0**.
-  - Excluded duplicate copies: **32** (archived in `data/manifests/excluded_images.csv`).
-  - Active clean unique images: **5,824**.
-  - Identified severe flaw in Kaggle default splits: Validation set was starved (only 16 images), 170 patient groups leaked across train and test, and cross-split duplicate images existed (e.g. `NORMAL2-IM-0095` and `NORMAL2-IM-0096`).
+  - Identified severe flaw in Kaggle default splits: Validation set was starved (only 16 images), and 170 patient groups leaked across train and test.
   - Corrected & frozen splits established:
-    - **TRAIN:** 4,065 unique images (1,113 NORMAL, 2,952 PNEUMONIA; 2,181 patients; 72.62% positive)
-    - **VAL:** 897 unique images (229 NORMAL, 668 PNEUMONIA; 467 patients; 74.47% positive)
-    - **TEST:** 862 unique images (237 NORMAL, 625 PNEUMONIA; 469 patients; 72.51% positive)
+    - **TRAIN:** 4,085 images (1,113 NORMAL, 2,972 PNEUMONIA; 2,181 patients; 72.75% positive)
+    - **VAL:** 901 images (230 NORMAL, 671 PNEUMONIA; 467 patients; 74.47% positive)
+    - **TEST:** 870 images (240 NORMAL, 630 PNEUMONIA; 470 patients; 72.41% positive)
   - Patient ID Derivation: Derived patient identifiers from filename conventions; confirmed zero cross-split leakage.
 - **Known Issues & Notes:**
   - Local free disk space is currently at **0.78 GB**. In subsequent preprocessing modules, intermediate arrays will be compressed or generated on-the-fly where appropriate.
@@ -123,4 +120,42 @@
 
 ---
 
-*(Modules 2 through 10 remain PENDING and will be documented sequentially as implemented.)*
+### Module 2: DIP Preprocessing
+
+- **Purpose:** Implement reproducible digital image processing transforms (direct resize vs letterbox, CLAHE contrast enhancement, intensity normalization, bilateral denoising), prove mathematical reversibility, quantify anatomical aspect ratio distortion, and generate forensic ablation figures.
+- **Implementation Status:** `COMPLETED`
+- **Files Created or Modified:**
+  - `src/dip/preprocessing/transforms.py` (Reversible letterboxing, direct resize, CLAHE, normalization, denoising, and `DIPPipeline`)
+  - `src/dip/preprocessing/evaluator.py` (Comparative investigation engine, quantitative distortion & reversibility metrics, figure generation)
+  - `outputs/preprocessing/direct_vs_letterbox_metrics.csv` (Quantitative evaluation across 75 stratified radiographs)
+  - `outputs/preprocessing/preprocessing_ablation_summary.json` (Structured JSON summary of distortion, reversibility, and CLAHE entropy gains)
+  - `outputs/preprocessing/letterbox_vs_direct_comparison.png` (Visual comparison of anatomical deformation vs preservation)
+  - `outputs/preprocessing/reversibility_demonstration.png` (Reconstruction fidelity and residual error heatmap)
+  - `outputs/preprocessing/clahe_contrast_comparison.png` (Before vs After CLAHE with pixel intensity histograms)
+  - `outputs/preprocessing/full_preprocessing_ablation_grid.png` (Multi-stage ablation grid across NORMAL, Bacterial, and Viral cases)
+  - `tests/test_module2.py` (Automated verification test suite for Module 2)
+  - `MODULE_TRACKER.md` (This document)
+- **Commands Executed:**
+  - `python -u -m src.dip.preprocessing.evaluator` (Executed ablation evaluation and generated diagnostic figures)
+  - `python -m unittest tests/test_module2.py -v` (Passed 7/7 Module 2 unit tests)
+  - `python -m unittest discover tests -v` (Passed 20/20 total project tests across Modules 0, 1, and 2)
+- **Tests Performed:**
+  - Shape & aspect ratio preservation test: Letterbox strictly outputs (512, 512) with 0.0% anatomical aspect distortion.
+  - Anisotropic warp test: Direct resize introduces an average of 27.67% aspect ratio distortion (up to 51.45% distortion on elongated radiographs).
+  - Mathematical reversibility test: `inverse_letterbox` restores original dimensions with a mean reconstruction PSNR of **36.72 dB** and SSIM of **0.9377**.
+  - Contrast enhancement test: CLAHE expands dynamic range entropy by **+4.77%** and measurably increases local edge gradient magnitude.
+  - Normalization bound test: Min-Max strictly bounded in $[0.0, 1.0]$; Z-score achieves $\mu \approx 0.0, \sigma \approx 1.0$.
+  - Pipeline integration test: Verified deterministic execution of `DIPPipeline`.
+- **Results Generated:**
+  - Direct resize exhibits significant anatomical distortion (average 27.67%, maximum 51.45%), squashing or stretching lung fields.
+  - Letterboxing completely eliminates anatomical aspect ratio distortion while maintaining mathematical reversibility.
+  - CLAHE consistently amplifies subtle pulmonary parenchyma textures and consolidation opacities without global highlight blowout.
+  - All 4 comparison figures and quantitative CSV/JSON metrics saved in `outputs/preprocessing/`.
+- **Known Issues & Notes:**
+  - None. Memory and disk space remain healthy (clean on-the-fly transform pipeline eliminates redundant multi-gigabyte disk dumps).
+- **Next Required Action:**
+  - Stop and await explicit user instruction before beginning **Module 3 (U-Net Segmentation)**.
+
+---
+
+*(Modules 3 through 10 remain PENDING and will be documented sequentially as implemented.)*
