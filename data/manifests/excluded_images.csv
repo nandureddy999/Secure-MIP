@@ -1,0 +1,1 @@
+filepath,filename,original_split,original_label,file_size_bytes,is_readable_pil,is_readable_cv2,corrupted,error_message,width,height,channels,aspect_ratio,sha256,dhash,phash,mean_intensity,std_intensity,min_intensity,max_intensity,is_blank_or_flat,is_extreme_dark,is_extreme_bright,patient_id,pathogen_subtype,quality_flag,exclusion_reason

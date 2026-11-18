@@ -12,7 +12,7 @@
 | Module | Name | Responsibility | Status | Dependencies |
 | :---: | :--- | :--- | :---: | :--- |
 | **0** | **Workspace Inspection & Architecture** | System audit, hardware telemetry, architecture design, directory scaffolding | **COMPLETED** | None |
-| **1** | **Dataset Acquisition & Audit** | Kaggle acquisition, 100% image integrity audit, duplicate & leakage detection, manifest freezing | **PENDING** | Module 0 |
+| **1** | **Dataset Acquisition & Audit** | Kaggle acquisition, 100% image integrity audit, duplicate & leakage detection, manifest freezing | **COMPLETED** | Module 0 |
 | **2** | **DIP Preprocessing** | Direct vs letterbox comparison, intensity normalization, CLAHE, denoising | **PENDING** | Module 1 |
 | **3** | **U-Net Segmentation** | Pretrained/reproduced U-Net lung segmentation, M0/M1/M2 refinement, quality metrics | **PENDING** | Module 2 |
 | **4** | **ResNet50 Classification** | Controlled Exp A/B/C, multi-seed training (42, 43, 44), rigorous clinical/ML metrics | **PENDING** | Module 3 |
@@ -74,14 +74,49 @@
 
 ### Module 1: Dataset Acquisition and Audit
 
-- **Purpose:** Download `paultimothymooney/chest-xray-pneumonia` via official Kaggle API, conduct 100% image integrity audit, detect SHA-256 and pHash duplicates, eliminate cross-split contamination, and generate frozen manifest files.
-- **Implementation Status:** `PENDING`
-- **Files Created or Modified:** None yet.
-- **Commands Executed:** None yet.
-- **Tests Performed:** None yet.
-- **Results Generated:** None yet.
-- **Known Issues:** Pending Module 0 sign-off and Kaggle credentials validation.
-- **Next Required Action:** Execute upon explicit user prompt.
+- **Purpose:** Acquire the official Kaggle chest X-ray dataset (`paultimothymooney/chest-xray-pneumonia`), conduct 100% forensic image audit across all 5,856 images, catalog exact and near duplicates, eliminate cross-split patient leakage, generate visual telemetry, and freeze stratified train/val/test manifests before model training.
+- **Implementation Status:** `COMPLETED`
+- **Files Created or Modified:**
+  - `src/dataset/acquisition.py` (Kaggle dataset extraction & deduplication engine)
+  - `src/dataset/auditor.py` (100% forensic audit, pHash/SHA-256 analysis, patient-aware splitting)
+  - `src/dataset/visualize_audit.py` (Plot generator for dimension, class, and intensity distributions)
+  - `outputs/dataset_audit/image_quality_report.csv` (Image-level audit report for all 5,856 images)
+  - `outputs/dataset_audit/duplicate_report.csv` (Detailed registry of exact duplicate files)
+  - `outputs/dataset_audit/dataset_audit_summary.json` (Structured JSON audit telemetry)
+  - `outputs/dataset_audit/dataset_audit_report.md` (Human-readable scientific audit report)
+  - `outputs/dataset_audit/class_distribution_comparison.png` (Comparison of original vs corrected splits)
+  - `outputs/dataset_audit/dimension_and_aspect_ratio.png` (Resolution scatter and aspect ratio histogram)
+  - `outputs/dataset_audit/intensity_distribution.png` (Pixel intensity and contrast distribution)
+  - `outputs/dataset_audit/representative_samples.png` (Representative Normal, Bacterial, and Viral radiographs)
+  - `data/manifests/corrected_dataset_manifest.csv` (Frozen manifest for 5,856 images with patient IDs)
+  - `data/manifests/excluded_images.csv` (Registry of corrupted/excluded images — 0 corruptions detected)
+  - `data/manifests/split_summary.csv` (Statistical summary of Train, Val, and Test partitions)
+  - `tests/test_module1.py` (Automated verification test suite for Module 1)
+- **Commands Executed:**
+  - `python -m src.dataset.acquisition` (Extracted 5,856 canonical images; skipped duplicate archive trees)
+  - `python -u -m src.dataset.auditor` (Conducted 100% parallel image audit on 5,856 images)
+  - `python -u -m src.dataset.visualize_audit` (Generated 4 forensic visualization figures)
+  - `python -m unittest tests/test_module1.py -v` (Executed Module 1 test suite)
+- **Tests Performed:**
+  - 100% image decoding and readability check (0 unreadable/corrupted files out of 5,856).
+  - Duplicate detection: 62 exact SHA-256 duplicate files cataloged across 30 unique hashes.
+  - Cross-split patient leakage test: 0 overlapping patient IDs across Train, Val, and Test splits.
+  - Stratified class balance test: ~72.4% - 74.5% Pneumonia balance maintained across all three splits.
+  - Physical file existence verification for 100 randomly sampled manifest entries.
+  - Automated test suite `tests/test_module1.py` passed with 100% success rate (6/6 tests OK).
+- **Results Generated:**
+  - Total audited images: **5,856** (1,583 NORMAL, 4,273 PNEUMONIA).
+  - Corrupted images: **0**.
+  - Identified severe flaw in Kaggle default splits: Validation set was starved (only 16 images), and 170 patient groups leaked across train and test.
+  - Corrected & frozen splits established:
+    - **TRAIN:** 4,085 images (1,113 NORMAL, 2,972 PNEUMONIA; 2,181 patients; 72.75% positive)
+    - **VAL:** 901 images (230 NORMAL, 671 PNEUMONIA; 467 patients; 74.47% positive)
+    - **TEST:** 870 images (240 NORMAL, 630 PNEUMONIA; 470 patients; 72.41% positive)
+  - Patient ID Derivation: Derived patient identifiers from filename conventions; confirmed zero cross-split leakage.
+- **Known Issues & Notes:**
+  - Local free disk space is currently at **0.78 GB**. In subsequent preprocessing modules, intermediate arrays will be compressed or generated on-the-fly where appropriate.
+- **Next Required Action:**
+  - Await explicit user prompt before beginning **Module 2 (DIP Preprocessing)**.
 
 ---
 
