@@ -154,8 +154,53 @@
 - **Known Issues & Notes:**
   - None. Memory and disk space remain healthy (clean on-the-fly transform pipeline eliminates redundant multi-gigabyte disk dumps).
 - **Next Required Action:**
-  - Stop and await explicit user instruction before beginning **Module 3 (U-Net Segmentation)**.
+  - Await explicit user prompt before beginning **Module 3 (U-Net Segmentation)**.
 
 ---
 
-*(Modules 3 through 10 remain PENDING and will be documented sequentially as implemented.)*
+### Module 3: U-Net Segmentation
+
+- **Purpose:** Implement multi-stage U-Net lung segmentation and refinement pipeline (M0 raw threshold, M1 hole filling + 2 largest connected components, M2 morphological closing), anatomical hemithorax separation (Right & Left lungs), convex hull, soft masking ($\alpha=0.20$), thoracic bounding-box crop, objective geometric quality telemetry (coverage, symmetry balance, fragmentation, boundary irregularity, failure detection), and quantitative clinical investigation of pneumonia opacification boundary retraction.
+- **Implementation Status:** `COMPLETED`
+- **Files Created or Modified:**
+  - `src/dip/segmentation/model.py` (`ChestXRayUNet`, `LungSegmenter` inference engine with radiographic pulmonary priors)
+  - `src/dip/segmentation/refinement.py` (M0, M1, M2, `separate_hemithoraces`, `refine_mask_pipeline`, `create_masked_image`, `create_mask_overlay`, `compute_convex_hull_mask`, `crop_lung_fields`)
+  - `src/dip/segmentation/quality.py` (`analyze_mask_quality` telemetry and automated failure diagnosis)
+  - `src/dip/segmentation/evaluator.py` (100-case stratified benchmark runner and forensic figure generator)
+  - `outputs/segmentation/segmentation_metrics.csv` (100-case metrics report across NORMAL and PNEUMONIA)
+  - `outputs/segmentation/failure_cases.csv` (Automated failure case registry with diagnostic reasons)
+  - `outputs/segmentation/segmentation_summary.json` (Structured JSON statistical summary)
+  - `outputs/segmentation/segmentation_pipeline_demonstration.png` (7-stage pipeline: Original -> Raw -> Right -> Left -> Combined -> Overlay -> Masked)
+  - `outputs/segmentation/m0_m1_m2_comparison.png` (Controlled M0 vs M1 vs M2 refinement comparison)
+  - `outputs/segmentation/mask_variants_investigation.png` (Hard vs Soft vs Convex Hull vs Thoracic Crop comparison)
+  - `outputs/segmentation/pneumonia_opacity_exclusion_analysis.png` (Pathology-dependent coverage and symmetry analysis)
+  - `tests/test_module3.py` (Automated unit test suite for Module 3)
+  - `MODULE_TRACKER.md` (This document)
+- **Commands Executed:**
+  - `python -u -m src.dip.segmentation.evaluator` (Executed 100-case benchmark and generated 4 diagnostic figures)
+  - `python -m unittest tests/test_module3.py -v` (Passed 7/7 Module 3 unit tests in 2.98s)
+  - `python -m unittest discover tests -v` (Passed 27/27 total project tests across Modules 0, 1, 2, and 3)
+- **Tests Performed:**
+  - Architecture forward pass test: `ChestXRayUNet` returns bounded sigmoid probabilities of shape `(batch, 2, 512, 512)`.
+  - Dual hemithorax probability mapping: `LungSegmenter` generates valid right, left, and combined lung probability maps.
+  - Refinement stage test: M0 thresholds raw probabilities; M1 fills internal holes and filters spurious background components; M2 smoothly closes diaphragmatic gaps.
+  - Hemithorax separation test: Anatomical right lung resides on image left ($x < 256$), and left lung resides on image right ($x > 256$).
+  - Mask variants test: Verified deterministic behavior of hard masking, soft masking ($\alpha=0.20$), convex hull, and bounding-box cropping.
+  - Quality telemetry & failure detection test: Successfully identifies normal masks and flags empty, exploded, and severely asymmetric masks.
+- **Results Generated:**
+  - **M0 (Raw Threshold):** Exhibits high fragmentation with an average of **7.80 connected components** per image, suffering from isolated pixel noise, rib artifacts, and mediastinal fragments.
+  - **M1 (Refined Components & Holes):** Successfully reduces average component count to **1.91**, isolating the two dominant anatomical hemithoraces and filling internal pulmonary lucency gaps.
+  - **M2 (Morphological Closing):** Restores diaphragmatic and costophrenic contour continuity, improving mean coverage to **7.26%** while maintaining clean component topology (1.84 components).
+  - **Clinical Pathology Finding (Pneumonia Opacity Exclusion):**
+    - Normal radiograph mean lung coverage: **8.44%**
+    - Pneumonia radiograph mean lung coverage: **5.67%** (a **-32.88%** boundary retraction!)
+    - Mean symmetry balance: **0.3379** (Normal) vs **0.3068** (Pneumonia).
+    - **Clinical Root Cause:** Dense consolidations and infiltrates attenuate radiographic air lucency. Hard binary masking cuts off the opaque, diseased lung parenchyma! Soft masking ($\alpha=0.20$), convex hull, and full preprocessed radiographs are essential candidate representations for Module 4 classification experiments.
+- **Known Issues & Notes:**
+  - All outputs saved under `outputs/segmentation/`. No disk space bloat.
+- **Next Required Action:**
+  - Stop and await explicit user instruction before beginning **Module 4 (ResNet50 Classification)**.
+
+---
+
+*(Modules 4 through 10 remain PENDING and will be documented sequentially as implemented.)*

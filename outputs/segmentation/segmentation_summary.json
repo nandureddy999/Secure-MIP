@@ -1,0 +1,31 @@
+{
+  "num_evaluated_cases": 100,
+  "refinement_comparison": {
+    "m0_raw": {
+      "mean_coverage": 0.074109,
+      "mean_components": 7.8,
+      "mean_left_right_balance": 0.322318
+    },
+    "m1_refined": {
+      "mean_coverage": 0.070535,
+      "mean_components": 1.91,
+      "mean_left_right_balance": 0.322318,
+      "failure_rate_pct": 59.0,
+      "total_failures_detected": 59
+    },
+    "m2_closed": {
+      "mean_coverage": 0.072642,
+      "mean_components": 1.84,
+      "mean_left_right_balance": 0.322318
+    }
+  },
+  "pneumonia_opacification_investigation": {
+    "normal_mean_coverage": 0.08441000000000001,
+    "pneumonia_mean_coverage": 0.05666,
+    "coverage_difference_pct": -32.8752517474233,
+    "normal_mean_balance": 0.33785600000000005,
+    "pneumonia_mean_balance": 0.30678,
+    "pneumonia_causes_asymmetry": true,
+    "clinical_finding": "Dense consolidative pneumonia opacities in pediatric patients attenuate radiographic air-density, causing localized boundary retraction and lower mask symmetry in affected hemithoraces."
+  }
+}
