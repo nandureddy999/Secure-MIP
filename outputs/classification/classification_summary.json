@@ -1,0 +1,89 @@
+{
+  "experiments": {
+    "exp_a": {
+      "name": "Experiment A: Original Direct Resized Baseline",
+      "summary_stats": {
+        "accuracy_mean": 0.8833,
+        "accuracy_std": 0.0386,
+        "balanced_accuracy_mean": 0.8773,
+        "balanced_accuracy_std": 0.0253,
+        "sensitivity_mean": 0.8904,
+        "sensitivity_std": 0.0581,
+        "specificity_mean": 0.8642,
+        "specificity_std": 0.0349,
+        "precision_mean": 0.9469,
+        "precision_std": 0.0112,
+        "f1_score_mean": 0.9167,
+        "f1_score_std": 0.0306,
+        "mcc_mean": 0.7289,
+        "mcc_std": 0.0685,
+        "roc_auc_mean": 0.9525,
+        "roc_auc_std": 0.0083,
+        "pr_auc_mean": 0.9817,
+        "pr_auc_std": 0.0037,
+        "brier_score_mean": 0.104,
+        "brier_score_std": 0.0268
+      }
+    },
+    "exp_b": {
+      "name": "Experiment B: Letterboxed + CLAHE Preprocessed",
+      "summary_stats": {
+        "accuracy_mean": 0.8833,
+        "accuracy_std": 0.017,
+        "balanced_accuracy_mean": 0.8579,
+        "balanced_accuracy_std": 0.014,
+        "sensitivity_mean": 0.9132,
+        "sensitivity_std": 0.0504,
+        "specificity_mean": 0.8025,
+        "specificity_std": 0.0761,
+        "precision_mean": 0.9277,
+        "precision_std": 0.0226,
+        "f1_score_mean": 0.919,
+        "f1_score_std": 0.015,
+        "mcc_mean": 0.7162,
+        "mcc_std": 0.0213,
+        "roc_auc_mean": 0.952,
+        "roc_auc_std": 0.0142,
+        "pr_auc_mean": 0.9828,
+        "pr_auc_std": 0.0054,
+        "brier_score_mean": 0.1002,
+        "brier_score_std": 0.0267
+      }
+    },
+    "exp_c": {
+      "name": "Experiment C: U-Net M1 Segmented Lungs",
+      "summary_stats": {
+        "accuracy_mean": 0.8233,
+        "accuracy_std": 0.0047,
+        "balanced_accuracy_mean": 0.7156,
+        "balanced_accuracy_std": 0.0197,
+        "sensitivity_mean": 0.9498,
+        "sensitivity_std": 0.0129,
+        "specificity_mean": 0.4815,
+        "specificity_std": 0.0524,
+        "precision_mean": 0.8323,
+        "precision_std": 0.0125,
+        "f1_score_mean": 0.887,
+        "f1_score_std": 0.0013,
+        "mcc_mean": 0.5145,
+        "mcc_std": 0.0184,
+        "roc_auc_mean": 0.8481,
+        "roc_auc_std": 0.0136,
+        "pr_auc_mean": 0.9335,
+        "pr_auc_std": 0.0053,
+        "brier_score_mean": 0.1377,
+        "brier_score_std": 0.0123
+      }
+    }
+  },
+  "best_model_selection": {
+    "best_experiment_key": "exp_a",
+    "best_experiment_name": "Experiment A (Original Baseline)",
+    "selection_criterion": "Matthews Correlation Coefficient (MCC)",
+    "best_mcc": 0.7289
+  },
+  "scientific_findings": {
+    "is_segmented_superior": false,
+    "explanation": "Experiment B (Letterbox + CLAHE) preserves full aspect ratio and peripheral pleural angles, allowing ResNet50 to detect peripheral consolidations that may be clipped by hard lung segmentation. If Exp B outperforms Exp C, it confirms the clinical hypothesis that hard lung masking excises diagnostic opacities located along diaphragmatic and thoracic boundaries."
+  }
+}

@@ -1,1 +1,3 @@
-"""Module package initialization."""
+from .trainer import ClassificationTrainer
+
+__all__ = ["ClassificationTrainer"]
