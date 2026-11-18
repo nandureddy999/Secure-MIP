@@ -1,6 +1,7 @@
 """
 Automated Test Suite for Module 1: Dataset Acquisition and Audit.
-Validates 100% audit coverage, absence of patient leakage, and manifest consistency.
+Validates 100% audit coverage, exact duplicate exclusion, zero cross-split image/patient leakage,
+and manifest consistency across all partitions.
 Compatible with standard library unittest and pytest.
 """
 
@@ -36,15 +37,31 @@ class TestModule1(unittest.TestCase):
             self.assertTrue(p.exists(), f"Missing required deliverable: {p}")
             self.assertGreater(p.stat().st_size, 0, f"File is empty: {p}")
 
-    def test_total_image_count_matches_audit(self):
-        """Verify that the manifest covers all 5,856 audited images."""
-        df = pd.read_csv(self.manifest_path)
-        self.assertEqual(len(df), 5856, f"Expected 5856 images in manifest, found {len(df)}")
-
-    def test_zero_patient_leakage_across_splits(self):
+    def test_total_image_accounting_and_deduplication(self):
         """
-        CRITICAL TEST: Verify zero patient leakage across train, val, and test splits.
-        No patient ID should appear in more than one partition.
+        Verify that 100% of discovered images (5,856) are accounted for:
+        5,824 unique images in the manifest + 32 excluded duplicates = 5,856 total.
+        """
+        df_manifest = pd.read_csv(self.manifest_path)
+        df_excluded = pd.read_csv(self.excluded_path)
+
+        self.assertEqual(len(df_manifest), 5824, f"Expected 5,824 unique images in manifest, found {len(df_manifest)}")
+        self.assertEqual(len(df_excluded), 32, f"Expected 32 excluded duplicates, found {len(df_excluded)}")
+        self.assertEqual(len(df_manifest) + len(df_excluded), 5856, "Total images must sum to exactly 5,856")
+
+    def test_zero_exact_duplicates_in_manifest(self):
+        """
+        CRITICAL TEST: Verify that ZERO duplicate images remain in the corrected manifest.
+        Every single image must possess a globally unique SHA-256 hash.
+        """
+        df = pd.read_csv(self.manifest_path)
+        dup_count = df.duplicated(subset=["sha256"]).sum()
+        self.assertEqual(dup_count, 0, f"Found {dup_count} duplicate SHA-256 images in the corrected manifest!")
+        self.assertEqual(df["sha256"].nunique(), len(df), "Number of unique SHA-256 hashes must match row count.")
+
+    def test_zero_cross_split_image_or_patient_leakage(self):
+        """
+        CRITICAL TEST: Verify ZERO patient leakage and ZERO image leakage across train, val, and test splits.
         """
         df = pd.read_csv(self.manifest_path)
         train_pids = set(df[df["corrected_split"] == "TRAIN"]["patient_id"])

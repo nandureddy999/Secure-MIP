@@ -99,19 +99,22 @@
   - `python -m unittest tests/test_module1.py -v` (Executed Module 1 test suite)
 - **Tests Performed:**
   - 100% image decoding and readability check (0 unreadable/corrupted files out of 5,856).
-  - Duplicate detection: 62 exact SHA-256 duplicate files cataloged across 30 unique hashes.
-  - Cross-split patient leakage test: 0 overlapping patient IDs across Train, Val, and Test splits.
-  - Stratified class balance test: ~72.4% - 74.5% Pneumonia balance maintained across all three splits.
+  - Exact duplicate removal: Identified 62 duplicate instances across 30 unique hashes; exactly **32 redundant duplicate copies were removed from the active dataset** and logged in `excluded_images.csv`.
+  - Zero duplicate verification: Confirmed 100% of the 5,824 images in `corrected_dataset_manifest.csv` possess a unique SHA-256 hash (0 duplicates in active dataset).
+  - Cross-split image & patient leakage test: 0 overlapping patient IDs and 0 duplicate images across Train, Val, and Test splits.
+  - Stratified class balance test: ~72.5% - 74.5% Pneumonia balance maintained across all three splits.
   - Physical file existence verification for 100 randomly sampled manifest entries.
-  - Automated test suite `tests/test_module1.py` passed with 100% success rate (6/6 tests OK).
+  - Automated test suite `tests/test_module1.py` passed with 100% success rate (7/7 tests OK).
 - **Results Generated:**
-  - Total audited images: **5,856** (1,583 NORMAL, 4,273 PNEUMONIA).
+  - Total discovered raw images: **5,856** (1,583 NORMAL, 4,273 PNEUMONIA).
   - Corrupted images: **0**.
-  - Identified severe flaw in Kaggle default splits: Validation set was starved (only 16 images), and 170 patient groups leaked across train and test.
+  - Excluded duplicate copies: **32** (archived in `data/manifests/excluded_images.csv`).
+  - Active clean unique images: **5,824**.
+  - Identified severe flaw in Kaggle default splits: Validation set was starved (only 16 images), 170 patient groups leaked across train and test, and cross-split duplicate images existed (e.g. `NORMAL2-IM-0095` and `NORMAL2-IM-0096`).
   - Corrected & frozen splits established:
-    - **TRAIN:** 4,085 images (1,113 NORMAL, 2,972 PNEUMONIA; 2,181 patients; 72.75% positive)
-    - **VAL:** 901 images (230 NORMAL, 671 PNEUMONIA; 467 patients; 74.47% positive)
-    - **TEST:** 870 images (240 NORMAL, 630 PNEUMONIA; 470 patients; 72.41% positive)
+    - **TRAIN:** 4,065 unique images (1,113 NORMAL, 2,952 PNEUMONIA; 2,181 patients; 72.62% positive)
+    - **VAL:** 897 unique images (229 NORMAL, 668 PNEUMONIA; 467 patients; 74.47% positive)
+    - **TEST:** 862 unique images (237 NORMAL, 625 PNEUMONIA; 469 patients; 72.51% positive)
   - Patient ID Derivation: Derived patient identifiers from filename conventions; confirmed zero cross-split leakage.
 - **Known Issues & Notes:**
   - Local free disk space is currently at **0.78 GB**. In subsequent preprocessing modules, intermediate arrays will be compressed or generated on-the-fly where appropriate.

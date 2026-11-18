@@ -1,4 +1,4 @@
 split,total_images,normal_count,pneumonia_count,pneumonia_ratio,unique_patients
-TRAIN,4085,1113,2972,0.7275,2181
-VAL,901,230,671,0.7447,467
-TEST,870,240,630,0.7241,470
+TRAIN,4065,1113,2952,0.7262,2181
+VAL,897,229,668,0.7447,467
+TEST,862,237,625,0.7251,469

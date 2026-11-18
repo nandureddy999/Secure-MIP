@@ -2,9 +2,12 @@
   "total_images_discovered": 5856,
   "corrupted_images": 0,
   "readable_images": 5856,
-  "exact_sha256_duplicates_count": 62,
+  "excluded_duplicate_images_count": 32,
+  "retained_unique_images_count": 5824,
+  "unique_sha256_in_manifest": 5824,
+  "cross_split_leakage_after_deduplication": 0,
+  "exact_sha256_duplicates_detected_in_raw": 62,
   "unique_exact_duplicate_hashes": 30,
-  "cross_split_exact_duplicates": 0,
   "original_splits_distribution": {
     "TEST/NORMAL": 234,
     "TEST/PNEUMONIA": 390,
@@ -28,22 +31,22 @@
   },
   "corrected_splits_distribution": {
     "TRAIN": {
-      "total": 4085,
+      "total": 4065,
       "normal": 1113,
-      "pneumonia": 2972,
+      "pneumonia": 2952,
       "patients": 2181
     },
     "VAL": {
-      "total": 901,
-      "normal": 230,
-      "pneumonia": 671,
+      "total": 897,
+      "normal": 229,
+      "pneumonia": 668,
       "patients": 467
     },
     "TEST": {
-      "total": 870,
-      "normal": 240,
-      "pneumonia": 630,
-      "patients": 470
+      "total": 862,
+      "normal": 237,
+      "pneumonia": 625,
+      "patients": 469
     }
   }
 }
