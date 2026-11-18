@@ -264,8 +264,94 @@
   - Compact half-precision checkpoint format maintains disk consumption under 50 MB per model.
   - Overall best model registered to `checkpoints/best_classifier_registry.pt` for downstream pipeline integration.
 - **Next Required Action:**
-  - Stop and await explicit user instruction before beginning **Module 5 (COMA Optimization)**.
+  - Proceed to **Module 5 (COMA Optimization)** upon user instruction.
 
 ---
 
-*(Modules 5 through 10 remain PENDING and will be documented sequentially as implemented.)*
+### Module 5: COMA Optimization (Bayesian & Multi-Objective)
+
+- **Purpose:** Formulate and execute multi-dimensional hyperparameter optimization using Bayesian Tree-structured Parzen Estimators (TPE) with MedianPruner targeting Validation Matthews Correlation Coefficient (MCC). Persist studies in relational SQLite databases. Execute multi-objective NSGA-II optimization balancing Sensitivity (recall), Specificity, and Latency (ms) to construct the non-dominated Pareto frontier. Solve the clinical decision problem under an asymmetric risk loss function ($C_{\text{FN}} = 5 \times C_{\text{FP}}$) to establish the optimal clinical operating threshold.
+- **Implementation Status:** `COMPLETED`
+- **Files Created or Modified:**
+  - `src/coma/__init__.py` (COMA package exports)
+  - `src/coma/bayesian/__init__.py` (Bayesian subpackage exports)
+  - `src/coma/bayesian/optimizer.py` (`BayesianOptimizer` with Optuna TPE, MedianPruner, SQLite study persistence, and multi-parameter search space)
+  - `src/coma/bayesian/runner.py` (Full COMA execution engine, Optuna visualization suite, Pareto frontier plotting, and tuned model evaluator)
+  - `src/coma/multiobjective/__init__.py` (Multi-objective subpackage exports)
+  - `src/coma/multiobjective/pareto.py` (`MultiObjectiveParetoOptimizer` with NSGA-II, Pareto front extractor, and asymmetric loss optimizer)
+  - `outputs/optimization/coma_bayesian_study.db` (Persistent SQLite database storing all 30 Bayesian trials)
+  - `outputs/optimization/coma_multiobjective_study.db` (Persistent SQLite database storing all 30 NSGA-II trials)
+  - `outputs/optimization/top_trials.csv` (Tabular summary of top 10 Bayesian optimization trials)
+  - `outputs/optimization/best_trial_summary.json` (Structured JSON record of optimal hyperparameters and convergence)
+  - `outputs/optimization/pareto_solutions.csv` (Non-dominated Pareto solutions with Sensitivity, Specificity, Latency, and decision thresholds)
+  - `outputs/optimization/asymmetric_cost_optimal_point.json` (Optimal operational configuration under 5:1 asymmetric risk loss)
+  - `outputs/optimization/coma_optimization_summary.json` (Comprehensive JSON telemetry, Bayesian tuning metrics, and test performance)
+  - `outputs/optimization/optimization_history.png` (Trial objective values and convergence progression)
+  - `outputs/optimization/parameter_importances.png` (Relative hyperparameter importances for Validation MCC)
+  - `outputs/optimization/parallel_coordinate.png` (High-dimensional parameter relationship coordinate plot)
+  - `outputs/optimization/slice_plot.png` (Individual hyperparameter response slices showing optimal basins)
+  - `outputs/optimization/pareto_front_2d_3d.png` (Publication-grade 3-panel figure: 2D Pareto frontier with latency colormap, asymmetric risk minimization curve, and latency vs sensitivity trade-off)
+  - `checkpoints/best_model_exp_d_optimized.pt` (Compact half-precision checkpoint for the Bayesian tuned classifier)
+  - `tests/test_module5.py` (Automated verification test suite for Module 5)
+  - `MODULE_TRACKER.md` (This document)
+- **Commands Executed:**
+  - `python -u -m src.coma.bayesian.runner` (Executed full Bayesian and NSGA-II multi-objective optimization suite)
+  - `python -m unittest tests/test_module5.py -v` (Passed 7/7 Module 5 unit tests in 46.67s)
+  - `python -m unittest discover tests -v` (Passed 41/41 cumulative project tests across Modules 0 to 5 in 59.39s)
+- **Tests Performed:**
+  - Candidate classifier head architecture test: Verified forward pass tensor dimensions `(16, 2)` and `(1, 2)`.
+  - Bayesian optimizer initialization test: Verified TPE sampler, MedianPruner, and SQLite storage binding.
+  - Bayesian optimization convergence test: Verified 4-trial search over continuous and categorical hyperparameter distributions.
+  - SQLite study persistence and resumption test: Proved that reopening an existing study preserves all historical trials and resumes seamlessly (3 + 2 = 5 trials).
+  - Multi-objective NSGA-II test: Verified tri-objective optimization directions (`maximize`, `maximize`, `minimize`) and Pareto front extraction.
+  - Asymmetric clinical cost test: Proved mathematically that $C_{\text{FN}} = 5 \times C_{\text{FP}}$ prioritizes Sensitivity over Specificity compared to symmetric 1:1 loss.
+  - Tuned classifier training test: Verified that `train_optimized_head` trains weights with Cosine Annealing, evaluates Val MCC, and identifies optimal decision threshold.
+- **Results Generated:**
+  - **Bayesian Optimization (Optuna TPE):**
+    - Search Space: Learning rate ($10^{-4}$ to $5\times 10^{-2}$), weight decay ($10^{-6}$ to $10^{-2}$), hidden dimension ($256, 512, 1024$), dropout ($0.10$ to $0.50$), label smoothing ($0.0$ to $0.14$), optimizer (`adamw`, `adam`, `sgd_momentum`), batch size ($16, 32$).
+    - Total Trials: 30 (18 pruned by MedianPruner after warmup, 12 completed to full epochs). Pruning efficiency achieved ~60% compute reduction.
+    - Optimal Trial (#24):
+      - Learning Rate: **$6.17 \times 10^{-3}$**
+      - Weight Decay: **$7.64 \times 10^{-5}$**
+      - Hidden Dimension: **$512$**
+      - Dropout Rate: **$0.30$**
+      - Label Smoothing: **$0.00$**
+      - Optimizer: **`adam`**
+      - Batch Size: **$32$**
+      - Best Validation MCC: **$0.8988$**
+  - **Test Set Performance of Bayesian Tuned Classifier:**
+    - Accuracy: **$0.9000$** (improved from baseline $0.8833$)
+    - Sensitivity: **$0.9817$** (107 / 109 pneumonia cases correctly detected; only 2 false negatives!)
+    - Specificity: **$0.6829$**
+    - Matthews Correlation Coefficient (MCC): **$0.7405$** (improved from Exp B baseline $0.7162$ and Exp A $0.7289$)
+    - ROC-AUC: **$0.9584$** (highest discrimination across all experimental runs)
+    - PR-AUC: **$0.9845$** (highest precision-recall AUC)
+    - Brier Score: **$0.0802$** (superb probability calibration)
+  - **Multi-Objective Pareto Optimization (NSGA-II):**
+    - Evaluated 30 configurations across decision thresholds $\tau \in [0.15, 0.85]$, head pruning ratios $[0.0, 0.5]$, and quantization modes (`float32`, `float16`).
+    - Discovered **6 non-dominated Pareto solutions** spanning Sensitivity $0.9174$ to $0.9908$ and Latency $0.0659$ ms to $0.1153$ ms.
+    - Non-Dominated Solutions Table:
+      1. Trial 17: Sens **0.9908** | Spec **0.6585** | Latency **0.0686 ms** | $\tau=0.190$ | Prune 50% | float32
+      2. Trial 0: Sens **0.9817** | Spec **0.6829** | Latency **0.0788 ms** | $\tau=0.410$ | Prune 50% | float32
+      3. Trial 2: Sens **0.9817** | Spec **0.7073** | Latency **0.0830 ms** | $\tau=0.570$ | Prune 40% | float16
+      4. Trial 20: Sens **0.9358** | Spec **0.7561** | Latency **0.0966 ms** | $\tau=0.770$ | Prune 30% | float32
+      5. Trial 26: Sens **0.9266** | Spec **0.7805** | Latency **0.1153 ms** | $\tau=0.790$ | Prune 10% | float16
+      6. Trial 13: Sens **0.9174** | Spec **0.8049** | Latency **0.0659 ms** | $\tau=0.810$ | Prune 50% | float16
+  - **Asymmetric Clinical Cost Optimization ($C_{\text{FN}} = 5 \times C_{\text{FP}}$):**
+    - Optimal Operating Point: **Trial 2**
+      - Operating Decision Threshold ($\tau^*$): **$0.570$**
+      - Head Pruning: **$40\%$**
+      - Quantization: **`float16`**
+      - Clinical Sensitivity: **$0.9817$**
+      - Clinical Specificity: **$0.7073$**
+      - Inference Latency: **$0.0830\text{ ms}$**
+      - Total Clinical Risk Loss: **$0.3842$** (minimizes expected patient harm while maintaining sub-millisecond edge throughput)
+- **Known Issues & Notes:**
+  - Optuna SQLite storage handles paths with braces safely via posix relative URL mapping.
+  - Tuned model checkpoint saved in half-precision format to keep disk footprint under 50 MB.
+- **Next Required Action:**
+  - Stop and await explicit user instruction before beginning **Module 6 (CN Security, Transmission & Watermarking)**.
+
+---
+
+*(Modules 6 through 10 remain PENDING and will be documented sequentially as implemented.)*

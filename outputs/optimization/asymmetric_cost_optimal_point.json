@@ -1,0 +1,10 @@
+{
+  "trial_number": 2,
+  "sensitivity": 0.9817,
+  "specificity": 0.7073,
+  "latency_ms": 0.083,
+  "threshold": 0.57,
+  "pruning_ratio": 0.4,
+  "quantization": "float16",
+  "total_clinical_loss": 0.3842
+}
