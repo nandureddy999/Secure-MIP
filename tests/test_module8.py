@@ -58,8 +58,18 @@ class TestModule8Integration(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         """Clean up temporary test sandbox."""
+        import matplotlib.pyplot as plt
+        import gc
+        plt.close("all")
         if cls.test_dir.exists():
             shutil.rmtree(cls.test_dir, ignore_errors=True)
+        gc.collect()
+
+    def tearDown(self):
+        import matplotlib.pyplot as plt
+        import gc
+        plt.close("all")
+        gc.collect()
 
     def test_01_local_direct_image_execution(self):
         """Verify pipeline execution in local direct mode (bypassing CN transmission)."""

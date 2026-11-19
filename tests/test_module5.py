@@ -36,6 +36,11 @@ class TestModule5COMA(unittest.TestCase):
         self.temp_dir.mkdir(parents=True, exist_ok=True)
         # Use unique DB filename per test method to avoid Windows SQLite file locking conflicts
         self.db_path = self.temp_dir / f"{self._testMethodName}.db"
+        if self.db_path.exists():
+            try:
+                self.db_path.unlink()
+            except Exception:
+                pass
 
         torch.manual_seed(42)
         np.random.seed(42)
@@ -57,8 +62,11 @@ class TestModule5COMA(unittest.TestCase):
         self.class_weights = torch.tensor([1.2, 0.8], dtype=torch.float32)
 
     def tearDown(self):
-        """No-op on tearDown to allow OS to release file handles cleanly."""
-        pass
+        """Release matplotlib figures and garbage collect memory."""
+        import matplotlib.pyplot as plt
+        import gc
+        plt.close("all")
+        gc.collect()
 
     def test_01_candidate_head_architecture(self):
         """Verify candidate classification head construction and tensor dimensions."""
@@ -117,6 +125,11 @@ class TestModule5COMA(unittest.TestCase):
     def test_04_sqlite_study_persistence_and_resumption(self):
         """Verify that SQLite study correctly persists trials and allows seamless resumption."""
         db_file = Path(self.temp_dir) / "persistent_study.db"
+        if db_file.exists():
+            try:
+                db_file.unlink()
+            except Exception:
+                pass
 
         # Phase 1: Run 3 trials
         opt1 = BayesianOptimizer(db_path=str(db_file), study_name="resumed_study", n_trials=3, random_seed=42)
