@@ -173,29 +173,30 @@ def build_pdf_report():
             ["Exp A: Raw Direct Baseline", "0.8833", "0.8904", "0.8642", "0.7289", "0.9817", "0.9525", "0.1040"],
             ["Exp B: Letterbox + CLAHE", "0.8833", "0.9132", "0.8025", "0.7162", "0.9828", "0.9520", "0.1002"],
             ["Exp C: Hard U-Net Segmented", "0.8233", "0.9498", "0.4815", "0.5145", "0.9335", "0.8481", "0.1377"],
-            ["Exp D: COMA Bayes Optimized (Top)", "0.9000", "0.9817", "0.6829", "0.7405", "0.9845", "0.9584", "0.0802"]
+            ["Exp D: COMA Bayes Optimized", "0.9000", "0.9817", "0.6829", "0.7405", "0.9845", "0.9584", "0.0802"],
+            ["Exp E: NSGA-II Multi-Obj Pareto", "0.9067", "0.9817", "0.7073", "0.7583", "0.9845", "0.9584", "0.0785"]
         ]
         
         y_tab = 9.3
         x_cur = 0.5
         for h, w in zip(headers, col_widths):
-            ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.25), w, 0.25, color="#1e1e2e"))
-            ax.text(x_cur + w/2, y_tab - 0.13, h, color="#cdd6f4", fontsize=7.2, fontweight="bold", ha="center", va="center")
+            ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.22), w, 0.22, color="#1e1e2e"))
+            ax.text(x_cur + w/2, y_tab - 0.11, h, color="#cdd6f4", fontsize=7.0, fontweight="bold", ha="center", va="center")
             x_cur += w
             
-        y_tab -= 0.25
+        y_tab -= 0.22
         for r_idx, row in enumerate(table_rows):
             x_cur = 0.5
-            bg_col = "#e0f2fe" if r_idx == 3 else ("#f8fafc" if r_idx % 2 == 0 else "#ffffff")
+            bg_col = "#e0f2fe" if r_idx in [3, 4] else ("#f8fafc" if r_idx % 2 == 0 else "#ffffff")
             for c_idx, (val, w) in enumerate(zip(row, col_widths)):
-                ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.25), w, 0.25, color=bg_col, ec="#cbd5e1", lw=0.5))
-                font_weight = "bold" if r_idx == 3 or c_idx == 0 else "normal"
-                text_col = "#0369a1" if r_idx == 3 else "#1e293b"
+                ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.22), w, 0.22, color=bg_col, ec="#cbd5e1", lw=0.5))
+                font_weight = "bold" if r_idx in [3, 4] or c_idx == 0 else "normal"
+                text_col = "#0369a1" if r_idx in [3, 4] else "#1e293b"
                 align = "left" if c_idx == 0 else "center"
                 tx_offset = 0.08 if c_idx == 0 else w/2
-                ax.text(x_cur + tx_offset, y_tab - 0.13, val, color=text_col, fontsize=7.2, fontweight=font_weight, ha=align, va="center")
+                ax.text(x_cur + tx_offset, y_tab - 0.11, val, color=text_col, fontsize=7.0, fontweight=font_weight, ha=align, va="center")
                 x_cur += w
-            y_tab -= 0.25
+            y_tab -= 0.22
 
         # Latency Table
         ax.text(0.5, 7.7, "2. END-TO-END PIPELINE LATENCY PROFILE (50 TEST RADIOGRAPHS ON CPU)", color="#0f172a", fontsize=10, fontweight="bold")

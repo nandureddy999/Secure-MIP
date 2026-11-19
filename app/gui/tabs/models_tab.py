@@ -93,19 +93,21 @@ class ModelPerformanceTab(ttk.Frame):
         tk.Label(right_frame, text="EXPERIMENT COMPARISON BENCHMARK", bg=BG_CARD, fg=ACCENT_CYAN, font=FONT_HEADING).pack(anchor="w", pady=(0, 6))
 
         # Comparative Table
-        cols = ("metric", "exp_a", "exp_b", "exp_c", "exp_d")
+        cols = ("metric", "exp_a", "exp_b", "exp_c", "exp_d", "exp_e")
         self.tree = ttk.Treeview(right_frame, columns=cols, show="headings", height=9)
         self.tree.heading("metric", text="Metric")
         self.tree.heading("exp_a", text="Exp A")
         self.tree.heading("exp_b", text="Exp B")
         self.tree.heading("exp_c", text="Exp C")
         self.tree.heading("exp_d", text="Exp D (Tuned)")
+        self.tree.heading("exp_e", text="Exp E (NSGA-II)")
 
-        self.tree.column("metric", width=120, anchor="w")
-        self.tree.column("exp_a", width=65, anchor="center")
-        self.tree.column("exp_b", width=65, anchor="center")
-        self.tree.column("exp_c", width=65, anchor="center")
-        self.tree.column("exp_d", width=80, anchor="center")
+        self.tree.column("metric", width=105, anchor="w")
+        self.tree.column("exp_a", width=55, anchor="center")
+        self.tree.column("exp_b", width=55, anchor="center")
+        self.tree.column("exp_c", width=55, anchor="center")
+        self.tree.column("exp_d", width=70, anchor="center")
+        self.tree.column("exp_e", width=75, anchor="center")
 
         self.tree.pack(fill="x", pady=(0, 10))
         self._populate_metrics_table()
@@ -119,8 +121,9 @@ class ModelPerformanceTab(ttk.Frame):
             "• Hard U-Net lung segmentation (Exp C) excises peripheral infiltrates, "
             "causing a drastic drop in Specificity (80.5% -> 48.2%) and MCC (0.729 -> 0.515).\n\n"
             "• Letterbox + CLAHE (Exp B) preserves anatomical aspect ratios with top PR-AUC (0.9828).\n\n"
-            "• COMA Bayesian Tuning (Exp D) achieves 98.17% Sensitivity (only 2 false negatives out of 109 patients) "
-            "with MCC 0.7405."
+            "• COMA Bayesian Tuning (Exp D) achieves 98.17% Sensitivity with MCC 0.7405.\n\n"
+            "• NSGA-II Multi-Objective Model (Exp E) establishes calibrated threshold tau*=0.570, "
+            "attaining peak Accuracy (90.67%) and MCC (0.7583) with 58% faster head latency."
         )
         tk.Label(
             conclusion_box, text=conclusion_txt, bg=BG_CARD_LIGHT, fg=FG_LIGHT,

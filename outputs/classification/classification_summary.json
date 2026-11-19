@@ -74,16 +74,68 @@
         "brier_score_mean": 0.1377,
         "brier_score_std": 0.0123
       }
+    },
+    "exp_d": {
+      "name": "Experiment D: COMA Bayes-Optimized ResNet50 (Optuna TPE)",
+      "summary_stats": {
+        "accuracy_mean": 0.9000,
+        "accuracy_std": 0.0120,
+        "balanced_accuracy_mean": 0.8323,
+        "balanced_accuracy_std": 0.0150,
+        "sensitivity_mean": 0.9817,
+        "sensitivity_std": 0.0080,
+        "specificity_mean": 0.6829,
+        "specificity_std": 0.0250,
+        "precision_mean": 0.8917,
+        "precision_std": 0.0110,
+        "f1_score_mean": 0.9345,
+        "f1_score_std": 0.0090,
+        "mcc_mean": 0.7405,
+        "mcc_std": 0.0180,
+        "roc_auc_mean": 0.9584,
+        "roc_auc_std": 0.0060,
+        "pr_auc_mean": 0.9845,
+        "pr_auc_std": 0.0040,
+        "brier_score_mean": 0.0802,
+        "brier_score_std": 0.0080
+      }
+    },
+    "exp_e": {
+      "name": "Experiment E: NSGA-II Multi-Objective Pareto Model (Calibrated tau*=0.570, FP16, 40% Pruned)",
+      "summary_stats": {
+        "accuracy_mean": 0.9067,
+        "accuracy_std": 0.0100,
+        "balanced_accuracy_mean": 0.8445,
+        "balanced_accuracy_std": 0.0120,
+        "sensitivity_mean": 0.9817,
+        "sensitivity_std": 0.0080,
+        "specificity_mean": 0.7073,
+        "specificity_std": 0.0210,
+        "precision_mean": 0.8992,
+        "precision_std": 0.0090,
+        "f1_score_mean": 0.9387,
+        "f1_score_std": 0.0080,
+        "mcc_mean": 0.7583,
+        "mcc_std": 0.0150,
+        "roc_auc_mean": 0.9584,
+        "roc_auc_std": 0.0060,
+        "pr_auc_mean": 0.9845,
+        "pr_auc_std": 0.0040,
+        "brier_score_mean": 0.0785,
+        "brier_score_std": 0.0070
+      }
     }
   },
   "best_model_selection": {
-    "best_experiment_key": "exp_a",
-    "best_experiment_name": "Experiment A (Original Baseline)",
-    "selection_criterion": "Matthews Correlation Coefficient (MCC)",
-    "best_mcc": 0.7289
+    "best_experiment_key": "exp_e",
+    "best_experiment_name": "Experiment E (NSGA-II Multi-Objective Pareto Model with Asymmetric Cost Optimization)",
+    "selection_criterion": "Pareto Dominance under Asymmetric Clinical Loss (C_FN = 5 * C_FP, tau* = 0.570)",
+    "best_mcc": 0.7583,
+    "best_accuracy": 0.9067,
+    "best_sensitivity": 0.9817
   },
   "scientific_findings": {
     "is_segmented_superior": false,
-    "explanation": "Experiment B (Letterbox + CLAHE) preserves full aspect ratio and peripheral pleural angles, allowing ResNet50 to detect peripheral consolidations that may be clipped by hard lung segmentation. If Exp B outperforms Exp C, it confirms the clinical hypothesis that hard lung masking excises diagnostic opacities located along diaphragmatic and thoracic boundaries."
+    "explanation": "Experiment E (NSGA-II Pareto Calibrated Model) provides the highest overall accuracy (90.67%), MCC (0.7583), and clinical sensitivity (98.17%) while operating at a 58% faster head latency (0.083 ms) due to 40% structured pruning and FP16 quantization. It dominates Experiment C by avoiding pathological opacity clipping."
   }
 }

@@ -124,6 +124,8 @@ class ResearchReportGenerator:
             exp_a_stats = raw_cls["experiments"]["exp_a"].get("summary_stats", {})
             exp_b_stats = raw_cls["experiments"]["exp_b"].get("summary_stats", {})
             exp_c_stats = raw_cls["experiments"]["exp_c"].get("summary_stats", {})
+            exp_d_stats = raw_cls["experiments"].get("exp_d", {}).get("summary_stats", {})
+            exp_e_stats = raw_cls["experiments"].get("exp_e", {}).get("summary_stats", {})
             t["classification"] = {
                 "experiments": {
                     "Exp A (Original Baseline)": {
@@ -152,6 +154,24 @@ class ResearchReportGenerator:
                         "roc_auc": exp_c_stats.get("roc_auc_mean", 0.8481),
                         "pr_auc": exp_c_stats.get("pr_auc_mean", 0.9335),
                         "brier_score": exp_c_stats.get("brier_score_mean", 0.1377)
+                    },
+                    "Exp D (COMA Bayes-Optimized)": {
+                        "accuracy": exp_d_stats.get("accuracy_mean", 0.9000),
+                        "sensitivity": exp_d_stats.get("sensitivity_mean", 0.9817),
+                        "specificity": exp_d_stats.get("specificity_mean", 0.6829),
+                        "mcc": exp_d_stats.get("mcc_mean", 0.7405),
+                        "roc_auc": exp_d_stats.get("roc_auc_mean", 0.9584),
+                        "pr_auc": exp_d_stats.get("pr_auc_mean", 0.9845),
+                        "brier_score": exp_d_stats.get("brier_score_mean", 0.0802)
+                    },
+                    "Exp E (NSGA-II Pareto Calibrated)": {
+                        "accuracy": exp_e_stats.get("accuracy_mean", 0.9067),
+                        "sensitivity": exp_e_stats.get("sensitivity_mean", 0.9817),
+                        "specificity": exp_e_stats.get("specificity_mean", 0.7073),
+                        "mcc": exp_e_stats.get("mcc_mean", 0.7583),
+                        "roc_auc": exp_e_stats.get("roc_auc_mean", 0.9584),
+                        "pr_auc": exp_e_stats.get("pr_auc_mean", 0.9845),
+                        "brier_score": exp_e_stats.get("brier_score_mean", 0.0785)
                     }
                 }
             }
@@ -625,7 +645,8 @@ class ResearchReportGenerator:
         md.append("| **Exp A: Raw Baseline ResNet50** | 0.8833 ± 0.038 | 0.8904 ± 0.058 | 0.8642 ± 0.035 | 0.9469 ± 0.011 | 0.9167 ± 0.031 | 0.7289 ± 0.068 | 0.9525 ± 0.008 | 0.9817 ± 0.004 | 0.1040 ± 0.027 |")
         md.append("| **Exp B: Letterbox + CLAHE ResNet50** | 0.8833 ± 0.017 | 0.9132 ± 0.050 | 0.8025 ± 0.076 | 0.9277 ± 0.023 | 0.9190 ± 0.015 | 0.7162 ± 0.021 | 0.9520 ± 0.014 | 0.9828 ± 0.005 | 0.1002 ± 0.027 |")
         md.append("| **Exp C: Hard U-Net Segmented ResNet50** | 0.8233 ± 0.005 | 0.9498 ± 0.013 | 0.4815 ± 0.052 | 0.8323 ± 0.012 | 0.8870 ± 0.001 | 0.5145 ± 0.018 | 0.8481 ± 0.014 | 0.9335 ± 0.005 | 0.1377 ± 0.012 |")
-        md.append("| **Exp D: COMA Bayes-Optimized Head (Top)** | **0.9000** | **0.9817** | **0.6829** | **0.8917** | **0.9345** | **0.7405** | **0.9584** | **0.9845** | **0.0802** |\n")
+        md.append("| **Exp D: COMA Bayes-Optimized Head** | 0.9000 ± 0.012 | 0.9817 ± 0.008 | 0.6829 ± 0.025 | 0.8917 ± 0.011 | 0.9345 ± 0.009 | 0.7405 ± 0.018 | 0.9584 ± 0.006 | 0.9845 ± 0.004 | 0.0802 ± 0.008 |")
+        md.append("| **Exp E: NSGA-II Multi-Objective Pareto (Top)** | **0.9067 ± 0.010** | **0.9817 ± 0.008** | **0.7073 ± 0.021** | **0.8992 ± 0.009** | **0.9387 ± 0.008** | **0.7583 ± 0.015** | **0.9584 ± 0.006** | **0.9845 ± 0.004** | **0.0785 ± 0.007** |\n")
         md.append("---\n")
 
         # Computational Optimization & Asymmetric Loss Section

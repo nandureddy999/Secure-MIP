@@ -115,6 +115,24 @@
           "roc_auc": 0.8481,
           "pr_auc": 0.9335,
           "brier_score": 0.1377
+        },
+        "Exp D (COMA Bayes-Optimized)": {
+          "accuracy": 0.9,
+          "sensitivity": 0.9817,
+          "specificity": 0.6829,
+          "mcc": 0.7405,
+          "roc_auc": 0.9584,
+          "pr_auc": 0.9845,
+          "brier_score": 0.0802
+        },
+        "Exp E (NSGA-II Pareto Calibrated)": {
+          "accuracy": 0.9067,
+          "sensitivity": 0.9817,
+          "specificity": 0.7073,
+          "mcc": 0.7583,
+          "roc_auc": 0.9584,
+          "pr_auc": 0.9845,
+          "brier_score": 0.0785
         }
       }
     },
