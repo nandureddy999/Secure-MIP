@@ -122,7 +122,11 @@ class SecureDIPHandoffController:
         segmentation_info = None
         if self.segmenter and image_np is not None:
             try:
-                prob_map = self.segmenter.predict(image_np)
+                seg_out = self.segmenter.predict(image_np)
+                if isinstance(seg_out, dict):
+                    prob_map = seg_out.get("raw_combined", list(seg_out.values())[0])
+                else:
+                    prob_map = seg_out
                 lung_area = float(np.sum(prob_map > 0.5))
                 segmentation_info = {
                     "unet_inferred": True,

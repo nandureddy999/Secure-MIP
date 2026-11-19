@@ -118,9 +118,19 @@ class ModelRegistry:
                 hidden_dim = v.shape[0]
                 break
 
-        # Build model architecture
+        # Build model architecture matching state dict head
         model = PneumoniaResNet50(pretrained=False, freeze_strategy="linear_probe")
-        model.fc = ClassificationHead(2048, hidden_dim, 2)
+        if any("fc.net." in k for k in state_dict.keys()):
+            model.fc = ClassificationHead(2048, hidden_dim, 2)
+        elif hidden_dim != 512:
+            model.fc = nn.Sequential(
+                nn.Dropout(p=0.3),
+                nn.Linear(2048, hidden_dim),
+                nn.BatchNorm1d(hidden_dim),
+                nn.ReLU(inplace=True),
+                nn.Dropout(p=0.2),
+                nn.Linear(hidden_dim, 2)
+            )
 
         # Convert float16 weights back to float32 for CPU numerical stability
         clean_state = {}

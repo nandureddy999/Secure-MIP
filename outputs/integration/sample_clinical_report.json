@@ -1,0 +1,90 @@
+{
+  "status": "COMPLETED",
+  "transmission_id": "TRANS_1795050463_b06ef0",
+  "source_reference": "person769_bacteria_2673.jpeg",
+  "lifecycle": {
+    "transmission_id": "TRANS_1795050463_b06ef0",
+    "final_state": "COMPLETED",
+    "is_terminal": true,
+    "total_lifecycle_seconds": 0.2152,
+    "transition_count": 6,
+    "state_history": [
+      {
+        "state": "RECEIVED",
+        "timestamp_utc": 1795050463.1988893,
+        "message": "Transmission received over network socket."
+      },
+      {
+        "state": "VERIFYING",
+        "timestamp_utc": 1795050463.1988962,
+        "message": "Decoding MIP-SEC-v1.0 binary framing header"
+      },
+      {
+        "state": "ACCEPTED",
+        "timestamp_utc": 1795050463.4141269,
+        "message": "Signatures and watermarks verified"
+      },
+      {
+        "state": "SENT_TO_DIP",
+        "timestamp_utc": 1795050463.4141343,
+        "message": "Dispatched to clinical inference engine"
+      },
+      {
+        "state": "PROCESSING",
+        "timestamp_utc": 1795050463.4141357,
+        "message": "Running DIP and ResNet50"
+      },
+      {
+        "state": "COMPLETED",
+        "timestamp_utc": 1795050463.4141371,
+        "message": "Pipeline finalized successfully"
+      }
+    ]
+  },
+  "security_audit": {
+    "sender_id": "HOSPITAL_NODE_ALPHA",
+    "sequence_number": 4,
+    "timestamp_utc": 1795050463.02023,
+    "watermark_verified": true,
+    "watermark_psnr_db": 51.15,
+    "sha256_digest": "5d58eda01fbe2516f87cb389f1d9aa22f0526a659b9e9eb89fd10b9b45e09d07"
+  },
+  "dip_telemetry": {
+    "target_size": [
+      224,
+      224
+    ],
+    "pad_top": 0,
+    "pad_bottom": 0,
+    "pad_left": 0,
+    "pad_right": 0,
+    "scale": 0.4375
+  },
+  "segmentation_telemetry": {
+    "unet_executed": true,
+    "segmented_lung_area_pixels": 22296,
+    "lung_coverage_ratio": 0.0851,
+    "components_detected": 2,
+    "hemithorax_ratio": 4.028
+  },
+  "clinical_diagnosis": {
+    "prediction": "PNEUMONIA",
+    "pneumonia_probability": 1.0,
+    "normal_probability": 0.0,
+    "confidence": 1.0,
+    "decision_threshold": 0.57,
+    "operating_mode": "asymmetric_clinical_cost",
+    "clinical_risk": "HIGH_RISK",
+    "model_used": "best_model_exp_d_optimized.pt",
+    "model_val_mcc": 0.8
+  },
+  "timing_breakdown": {
+    "watermark_embed_ms": 266.577,
+    "client_crypto_pack_ms": 178.608,
+    "server_verify_decode_ms": 215.289,
+    "dip_preprocessing_ms": 0.916,
+    "unet_segmentation_ms": 1761.088,
+    "resnet50_inference_ms": 195.081,
+    "total_pipeline_latency_ms": 2629.405
+  }
+}
