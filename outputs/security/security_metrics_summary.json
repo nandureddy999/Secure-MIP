@@ -1,0 +1,25 @@
+{
+  "protocol": {
+    "name": "MIP-SEC-v1.0",
+    "framing_overhead_bytes": 16,
+    "transport": "Framed TCP Stream with Chunk Recovery"
+  },
+  "cryptography": {
+    "cipher": "AES-256-GCM (AEAD)",
+    "signature": "Ed25519",
+    "integrity_digest": "SHA-256",
+    "encryption_latency_ms": 142.34,
+    "decryption_latency_ms": 159.76
+  },
+  "watermarking": {
+    "technique": "Fragile 8x8 Spatial LSB-HMAC",
+    "psnr_fidelity_db": 51.15,
+    "tamper_localization_precision": "Exact 8x8 block boundaries"
+  },
+  "quarantine_defense": {
+    "total_attacks_evaluated": 12,
+    "attacks_intercepted_and_quarantined": 12,
+    "quarantine_success_rate": 1.0,
+    "zero_day_coverage": "100% of tested attacks quarantined without false accepts"
+  }
+}

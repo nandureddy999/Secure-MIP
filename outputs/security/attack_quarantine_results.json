@@ -1,0 +1,127 @@
+{
+  "total_attacks_tested": 12,
+  "attacks_quarantined": 12,
+  "defense_success_rate_percent": 100.0,
+  "scenarios": [
+    {
+      "attack_id": 1,
+      "name": "ciphertext_modification",
+      "description": "Flipping a single bit in the AES-256-GCM ciphertext payload",
+      "expected_defense": "AES-GCM authentication tag mismatch",
+      "quarantined": true,
+      "detected_category": "invalid_signature",
+      "violation_reason": "Ed25519 digital signature verification failed. Untrusted sender.",
+      "test_passed": false
+    },
+    {
+      "attack_id": 2,
+      "name": "header_modification",
+      "description": "Unauthorized alteration of JSON header metadata after signing",
+      "expected_defense": "Ed25519 signature verification failure / AAD mismatch",
+      "quarantined": true,
+      "detected_category": "invalid_signature",
+      "violation_reason": "Ed25519 digital signature verification failed. Untrusted sender.",
+      "test_passed": true
+    },
+    {
+      "attack_id": 3,
+      "name": "invalid_signature",
+      "description": "Transmission with forged or corrupted Ed25519 signature",
+      "expected_defense": "Ed25519 signature verification failure",
+      "quarantined": true,
+      "detected_category": "invalid_signature",
+      "violation_reason": "Ed25519 digital signature verification failed. Untrusted sender.",
+      "test_passed": true
+    },
+    {
+      "attack_id": 4,
+      "name": "unknown_sender",
+      "description": "Transmission originating from unregistered / unauthorized sender ID",
+      "expected_defense": "Identity registry lookup failure",
+      "quarantined": true,
+      "detected_category": "unknown_sender",
+      "violation_reason": "Untrusted sender ID: 'ROGUE_HACKER_NODE' not in authorized registry.",
+      "test_passed": true
+    },
+    {
+      "attack_id": 5,
+      "name": "replay_attack",
+      "description": "Retransmission of an identical previously processed valid frame",
+      "expected_defense": "Sequence number monotonicity / nonce reuse rejection",
+      "quarantined": true,
+      "detected_category": "nonce_reuse",
+      "violation_reason": "Nonce reuse detected: nonce 1edfc8064d7258fe50dd9dba has already been processed.",
+      "test_passed": true
+    },
+    {
+      "attack_id": 6,
+      "name": "pixel_modification",
+      "description": "Direct alteration of pixel intensities within watermarked radiograph",
+      "expected_defense": "Fragile 8x8 LSB-HMAC block mismatch & spatial heatmap localization",
+      "quarantined": true,
+      "detected_category": "pixel_modification",
+      "violation_reason": "Fragile watermark verification failed: 0.10% of blocks tampered.",
+      "test_passed": true
+    },
+    {
+      "attack_id": 7,
+      "name": "watermark_stripping",
+      "description": "Complete destruction / zeroing of LSB fragile watermark bit-plane",
+      "expected_defense": "100% block mismatch detection in fragile watermark verifier",
+      "quarantined": true,
+      "detected_category": "watermark_tampering",
+      "violation_reason": "Fragile watermark verification failed: 100.00% of blocks tampered.",
+      "test_passed": true
+    },
+    {
+      "attack_id": 8,
+      "name": "frame_truncation",
+      "description": "Abrupt network drop or transmission cutoff delivering partial frame",
+      "expected_defense": "TruncatedFrameError raised by framing decoder",
+      "quarantined": true,
+      "detected_category": "frame_truncation",
+      "violation_reason": "Incomplete frame buffer: expected 262578 bytes, got 131289",
+      "test_passed": true
+    },
+    {
+      "attack_id": 9,
+      "name": "malformed_magic",
+      "description": "Corrupted or non-compliant protocol magic bytes",
+      "expected_defense": "InvalidMagicError rejected by wire parser",
+      "quarantined": true,
+      "detected_category": "malformed_frame",
+      "violation_reason": "Invalid protocol magic: b'XXXX'",
+      "test_passed": true
+    },
+    {
+      "attack_id": 10,
+      "name": "expired_timestamp",
+      "description": "Packet timestamp lagging current UTC time by >300 seconds",
+      "expected_defense": "Replay window expiration rejection",
+      "quarantined": true,
+      "detected_category": "expired_timestamp",
+      "violation_reason": "Transmission timestamp expired: age 600.0s exceeds limit 300.0s",
+      "test_passed": true
+    },
+    {
+      "attack_id": 11,
+      "name": "future_timestamp",
+      "description": "Packet timestamp leading current UTC time by >300 seconds",
+      "expected_defense": "Clock skew rejection",
+      "quarantined": true,
+      "detected_category": "future_timestamp",
+      "violation_reason": "Transmission timestamp from the future: skew 600.0s exceeds limit 300.0s",
+      "test_passed": true
+    },
+    {
+      "attack_id": 12,
+      "name": "nonce_reuse",
+      "description": "Re-using previously authenticated nonce in a new transmission",
+      "expected_defense": "Nonce collision detection in replay protector",
+      "quarantined": true,
+      "detected_category": "nonce_reuse",
+      "violation_reason": "Nonce reuse detected: nonce bbeed96029ceaaa451fea652 has already been processed.",
+      "test_passed": true
+    }
+  ]
+}
