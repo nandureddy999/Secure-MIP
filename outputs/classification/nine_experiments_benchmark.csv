@@ -1,0 +1,10 @@
+Experiment,Pipeline,Optimization,Operating_Threshold,Accuracy,Sensitivity,Specificity,Precision,F1_Score,MCC,PR_AUC,Brier_Score,Head_Latency_ms,Clinical_Loss_5to1
+Exp 1: Original — Baseline ResNet50,Original,Baseline,0.500,0.88,0.9633,0.6585,0.8824,0.9211,0.6844,0.9868,0.0731,0.0394,0.2267
+Exp 2: Original — Bayesian Optimized,Original,Bayesian Optimized,0.500,0.8933,0.9358,0.7805,0.9189,0.9273,0.7278,0.986,0.0794,0.3224,0.2933
+Exp 3: Original — NSGA-II Pareto Calibrated,Original,NSGA-II Pareto,0.300,0.88,0.9541,0.6829,0.8889,0.9204,0.6854,0.9858,0.0781,0.9362,0.2533
+Exp 4: Preprocessed — Baseline ResNet50,Preprocessed,Baseline,0.500,0.8933,0.9817,0.6585,0.8843,0.9304,0.7225,0.9834,0.0856,0.0782,0.16
+Exp 5: Preprocessed — Bayesian Optimized,Preprocessed,Bayesian Optimized,0.500,0.8933,0.9633,0.7073,0.8974,0.9292,0.7215,0.9852,0.0825,0.5776,0.2133
+Exp 6: Preprocessed — NSGA-II Pareto Calibrated,Preprocessed,NSGA-II Pareto,0.570,0.8933,0.9633,0.7073,0.8974,0.9292,0.7215,0.9843,0.0875,0.6646,0.2133
+Exp 7: Segmented — Baseline ResNet50,Segmented,Baseline,0.500,0.7933,0.9725,0.3171,0.791,0.8724,0.418,0.9227,0.1383,0.0646,0.2867
+Exp 8: Segmented — Bayesian Optimized,Segmented,Bayesian Optimized,0.500,0.8133,0.9541,0.439,0.8189,0.8814,0.4863,0.9392,0.1348,0.4075,0.32
+Exp 9: Segmented — NSGA-II Pareto Calibrated,Segmented,NSGA-II Pareto,0.570,0.8133,0.945,0.4634,0.824,0.8803,0.4884,0.94,0.1372,0.4689,0.3467

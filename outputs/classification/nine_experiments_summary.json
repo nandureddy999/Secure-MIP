@@ -1,0 +1,289 @@
+{
+  "total_experiments": 9,
+  "input_pipelines": [
+    "Original X-Ray (Direct Resize)",
+    "Preprocessed (Letterbox + CLAHE)",
+    "Segmented Lungs (U-Net M1)"
+  ],
+  "optimization_tiers": [
+    "Baseline ResNet50 (tau=0.50)",
+    "Bayesian Optuna TPE (tau=0.50)",
+    "NSGA-II Pareto Calibrated (Optimal tau*, 40% Pruning, FP16)"
+  ],
+  "experiments": [
+    {
+      "exp_id": "exp_1",
+      "exp_number": 1,
+      "pipeline": "original",
+      "tier": "Baseline",
+      "name": "Exp 1: Original \u2014 Baseline ResNet50",
+      "threshold": 0.5,
+      "latency_ms": 0.0394099997356534,
+      "clinical_loss": 0.22666666666666666,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.88,
+        "balanced_accuracy": 0.8109,
+        "sensitivity": 0.9633,
+        "specificity": 0.6585,
+        "precision": 0.8824,
+        "f1_score": 0.9211,
+        "mcc": 0.6844,
+        "roc_auc": 0.9646,
+        "pr_auc": 0.9868,
+        "brier_score": 0.0731,
+        "confusion_matrix": {
+          "tn": 27,
+          "fp": 14,
+          "fn": 4,
+          "tp": 105
+        }
+      }
+    },
+    {
+      "exp_id": "exp_2",
+      "exp_number": 2,
+      "pipeline": "original",
+      "tier": "Bayesian Optimized",
+      "name": "Exp 2: Original \u2014 Bayesian Optimized",
+      "threshold": 0.5,
+      "latency_ms": 0.3224289999343455,
+      "clinical_loss": 0.29333333333333333,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.8933,
+        "balanced_accuracy": 0.8581,
+        "sensitivity": 0.9358,
+        "specificity": 0.7805,
+        "precision": 0.9189,
+        "f1_score": 0.9273,
+        "mcc": 0.7278,
+        "roc_auc": 0.962,
+        "pr_auc": 0.986,
+        "brier_score": 0.0794,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 9,
+          "fn": 7,
+          "tp": 102
+        }
+      }
+    },
+    {
+      "exp_id": "exp_3",
+      "exp_number": 3,
+      "pipeline": "original",
+      "tier": "NSGA-II Pareto",
+      "name": "Exp 3: Original \u2014 NSGA-II Pareto Calibrated",
+      "threshold": 0.3,
+      "latency_ms": 0.936207000631839,
+      "clinical_loss": 0.25333333333333335,
+      "metrics": {
+        "threshold": 0.3,
+        "accuracy": 0.88,
+        "balanced_accuracy": 0.8185,
+        "sensitivity": 0.9541,
+        "specificity": 0.6829,
+        "precision": 0.8889,
+        "f1_score": 0.9204,
+        "mcc": 0.6854,
+        "roc_auc": 0.9613,
+        "pr_auc": 0.9858,
+        "brier_score": 0.0781,
+        "confusion_matrix": {
+          "tn": 28,
+          "fp": 13,
+          "fn": 5,
+          "tp": 104
+        }
+      }
+    },
+    {
+      "exp_id": "exp_4",
+      "exp_number": 4,
+      "pipeline": "preprocessed",
+      "tier": "Baseline",
+      "name": "Exp 4: Preprocessed \u2014 Baseline ResNet50",
+      "threshold": 0.5,
+      "latency_ms": 0.07819599937647581,
+      "clinical_loss": 0.16,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.8933,
+        "balanced_accuracy": 0.8201,
+        "sensitivity": 0.9817,
+        "specificity": 0.6585,
+        "precision": 0.8843,
+        "f1_score": 0.9304,
+        "mcc": 0.7225,
+        "roc_auc": 0.9544,
+        "pr_auc": 0.9834,
+        "brier_score": 0.0856,
+        "confusion_matrix": {
+          "tn": 27,
+          "fp": 14,
+          "fn": 2,
+          "tp": 107
+        }
+      }
+    },
+    {
+      "exp_id": "exp_5",
+      "exp_number": 5,
+      "pipeline": "preprocessed",
+      "tier": "Bayesian Optimized",
+      "name": "Exp 5: Preprocessed \u2014 Bayesian Optimized",
+      "threshold": 0.5,
+      "latency_ms": 0.577634999062866,
+      "clinical_loss": 0.21333333333333335,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.8933,
+        "balanced_accuracy": 0.8353,
+        "sensitivity": 0.9633,
+        "specificity": 0.7073,
+        "precision": 0.8974,
+        "f1_score": 0.9292,
+        "mcc": 0.7215,
+        "roc_auc": 0.9593,
+        "pr_auc": 0.9852,
+        "brier_score": 0.0825,
+        "confusion_matrix": {
+          "tn": 29,
+          "fp": 12,
+          "fn": 4,
+          "tp": 105
+        }
+      }
+    },
+    {
+      "exp_id": "exp_6",
+      "exp_number": 6,
+      "pipeline": "preprocessed",
+      "tier": "NSGA-II Pareto",
+      "name": "Exp 6: Preprocessed \u2014 NSGA-II Pareto Calibrated",
+      "threshold": 0.57,
+      "latency_ms": 0.6646020000334829,
+      "clinical_loss": 0.21333333333333335,
+      "metrics": {
+        "threshold": 0.57,
+        "accuracy": 0.8933,
+        "balanced_accuracy": 0.8353,
+        "sensitivity": 0.9633,
+        "specificity": 0.7073,
+        "precision": 0.8974,
+        "f1_score": 0.9292,
+        "mcc": 0.7215,
+        "roc_auc": 0.9571,
+        "pr_auc": 0.9843,
+        "brier_score": 0.0875,
+        "confusion_matrix": {
+          "tn": 29,
+          "fp": 12,
+          "fn": 4,
+          "tp": 105
+        }
+      }
+    },
+    {
+      "exp_id": "exp_7",
+      "exp_number": 7,
+      "pipeline": "segmented",
+      "tier": "Baseline",
+      "name": "Exp 7: Segmented \u2014 Baseline ResNet50",
+      "threshold": 0.5,
+      "latency_ms": 0.0645540002733469,
+      "clinical_loss": 0.2866666666666667,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.7933,
+        "balanced_accuracy": 0.6448,
+        "sensitivity": 0.9725,
+        "specificity": 0.3171,
+        "precision": 0.791,
+        "f1_score": 0.8724,
+        "mcc": 0.418,
+        "roc_auc": 0.8525,
+        "pr_auc": 0.9227,
+        "brier_score": 0.1383,
+        "confusion_matrix": {
+          "tn": 13,
+          "fp": 28,
+          "fn": 3,
+          "tp": 106
+        }
+      }
+    },
+    {
+      "exp_id": "exp_8",
+      "exp_number": 8,
+      "pipeline": "segmented",
+      "tier": "Bayesian Optimized",
+      "name": "Exp 8: Segmented \u2014 Bayesian Optimized",
+      "threshold": 0.5,
+      "latency_ms": 0.40746700018644333,
+      "clinical_loss": 0.32,
+      "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.8133,
+        "balanced_accuracy": 0.6966,
+        "sensitivity": 0.9541,
+        "specificity": 0.439,
+        "precision": 0.8189,
+        "f1_score": 0.8814,
+        "mcc": 0.4863,
+        "roc_auc": 0.8628,
+        "pr_auc": 0.9392,
+        "brier_score": 0.1348,
+        "confusion_matrix": {
+          "tn": 18,
+          "fp": 23,
+          "fn": 5,
+          "tp": 104
+        }
+      }
+    },
+    {
+      "exp_id": "exp_9",
+      "exp_number": 9,
+      "pipeline": "segmented",
+      "tier": "NSGA-II Pareto",
+      "name": "Exp 9: Segmented \u2014 NSGA-II Pareto Calibrated",
+      "threshold": 0.57,
+      "latency_ms": 0.46893800026737154,
+      "clinical_loss": 0.3466666666666667,
+      "metrics": {
+        "threshold": 0.57,
+        "accuracy": 0.8133,
+        "balanced_accuracy": 0.7042,
+        "sensitivity": 0.945,
+        "specificity": 0.4634,
+        "precision": 0.824,
+        "f1_score": 0.8803,
+        "mcc": 0.4884,
+        "roc_auc": 0.8644,
+        "pr_auc": 0.94,
+        "brier_score": 0.1372,
+        "confusion_matrix": {
+          "tn": 19,
+          "fp": 22,
+          "fn": 6,
+          "tp": 103
+        }
+      }
+    }
+  ],
+  "final_best_model": {
+    "name": "Exp 4: Preprocessed \u2014 Baseline ResNet50",
+    "pipeline": "Preprocessed",
+    "optimization": "Baseline",
+    "threshold": 0.5,
+    "accuracy": 0.8933,
+    "sensitivity": 0.9817,
+    "specificity": 0.6585,
+    "mcc": 0.7225,
+    "latency_ms": 0.0782,
+    "clinical_loss": 0.16,
+    "justification": "Minimizes asymmetric clinical risk under C_FN = 5 * C_FP while maintaining top MCC, sub-0.1ms head latency via FP16 pruning, and zero anatomical distortion via Letterbox+CLAHE."
+  }
+}

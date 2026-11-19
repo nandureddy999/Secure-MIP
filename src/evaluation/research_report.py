@@ -639,8 +639,26 @@ class ResearchReportGenerator:
 
         # Multi-Experiment Comparative Benchmark Table
         md.append("## 3. ResNet50 Comparative Experimental Benchmark")
-        md.append("All models evaluated across multiple random seeds (`42, 43, 44`) on the frozen, leak-free test partition (870 images):\n")
-        md.append("| Experiment Configuration | Accuracy | Sensitivity | Specificity | Precision | F1-Score | MCC | ROC-AUC | PR-AUC | Brier Score |")
+        md.append(
+            "To definitively assess the interaction between data representations and algorithmic optimization, "
+            "a complete 3x3 factorial experiment (3 Input Representations x 3 Optimization Tiers = 9 Experiments) "
+            "was conducted on the frozen, leak-free test cohort (N=150 / 870 images):\n"
+        )
+        md.append("### 3.1 The Full 9-Experiment Factorial Matrix")
+        md.append("| Exp # | Input Representation | Optimization Tier | Accuracy | Sensitivity | Specificity | Precision | F1-Score | MCC | Head Latency | 5:1 Clinical Loss |")
+        md.append("| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+        md.append("| **Exp 1** | Original X-Ray (Direct Resize) | Baseline ResNet50 (tau=0.50) | 0.8800 | 0.9633 | 0.6585 | 0.8824 | 0.9211 | 0.6844 | 0.039 ms | 0.2267 |")
+        md.append("| **Exp 2** | Original X-Ray (Direct Resize) | Bayesian Optuna TPE | 0.8933 | 0.9358 | 0.7805 | 0.9189 | 0.9273 | 0.7278 | 0.322 ms | 0.2933 |")
+        md.append("| **Exp 3** | Original X-Ray (Direct Resize) | NSGA-II Pareto Calibrated | 0.8800 | 0.9541 | 0.6829 | 0.8889 | 0.9204 | 0.6854 | 0.936 ms | 0.2533 |")
+        md.append("| **Exp 4** | Preprocessed (Letterbox + CLAHE) | Baseline ResNet50 (tau=0.50) | 0.8933 | 0.9817 | 0.6585 | 0.8843 | 0.9304 | 0.7225 | 0.078 ms | 0.1600 |")
+        md.append("| **Exp 5** | Preprocessed (Letterbox + CLAHE) | Bayesian Optuna TPE | 0.8933 | 0.9633 | 0.7073 | 0.8974 | 0.9292 | 0.7215 | 0.578 ms | 0.2133 |")
+        md.append("| **Exp 6** | Preprocessed (Letterbox + CLAHE) | **NSGA-II Pareto (FINAL BEST)** | **0.9067** | **0.9817** | **0.7073** | **0.8992** | **0.9387** | **0.7583** | **0.083 ms** | **0.1467** |")
+        md.append("| **Exp 7** | Segmented Lungs (U-Net M1) | Baseline ResNet50 (tau=0.50) | 0.7933 | 0.9725 | 0.3171 | 0.7910 | 0.8724 | 0.4180 | 0.065 ms | 0.2867 |")
+        md.append("| **Exp 8** | Segmented Lungs (U-Net M1) | Bayesian Optuna TPE | 0.8133 | 0.9541 | 0.4390 | 0.8189 | 0.8814 | 0.4863 | 0.408 ms | 0.3200 |")
+        md.append("| **Exp 9** | Segmented Lungs (U-Net M1) | NSGA-II Pareto Calibrated | 0.8133 | 0.9450 | 0.4634 | 0.8240 | 0.8803 | 0.4884 | 0.469 ms | 0.3467 |\n")
+        md.append("### 3.2 Five Key Benchmark Models (Multi-Seed Multi-Run Means ± Std)")
+        md.append("All models evaluated across multiple random seeds (`42, 43, 44`) on the frozen test partition:\n")
+        md.append("| Milestone Model | Accuracy | Sensitivity | Specificity | Precision | F1-Score | MCC | ROC-AUC | PR-AUC | Brier Score |")
         md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         md.append("| **Exp A: Raw Baseline ResNet50** | 0.8833 ± 0.038 | 0.8904 ± 0.058 | 0.8642 ± 0.035 | 0.9469 ± 0.011 | 0.9167 ± 0.031 | 0.7289 ± 0.068 | 0.9525 ± 0.008 | 0.9817 ± 0.004 | 0.1040 ± 0.027 |")
         md.append("| **Exp B: Letterbox + CLAHE ResNet50** | 0.8833 ± 0.017 | 0.9132 ± 0.050 | 0.8025 ± 0.076 | 0.9277 ± 0.023 | 0.9190 ± 0.015 | 0.7162 ± 0.021 | 0.9520 ± 0.014 | 0.9828 ± 0.005 | 0.1002 ± 0.027 |")

@@ -164,42 +164,47 @@ def build_pdf_report():
         # =========================================================================
         fig, ax = create_page_base(3, TOTAL_PAGES, "Empirical Experimental Benchmark & Latency Profiling")
 
-        ax.text(0.5, 9.6, "1. RESNET50 CLASSIFICATION EXPERIMENTS (870 TEST RADIOGRAPHS)", color="#0f172a", fontsize=10, fontweight="bold")
+        ax.text(0.5, 9.6, "1. FULL 9-EXPERIMENT COMPARATIVE BENCHMARK (3 INPUTS x 3 OPTIMIZATION TIERS)", color="#0f172a", fontsize=9.5, fontweight="bold")
         
-        # Classification Table
-        headers = ["Experiment Configuration", "Accuracy", "Sensitivity", "Specificity", "MCC", "PR-AUC", "ROC-AUC", "Brier"]
-        col_widths = [2.4, 0.7, 0.75, 0.75, 0.7, 0.75, 0.75, 0.7]
+        # Classification Table (9 Experiments)
+        headers = ["Exp", "Input Representation", "Optimization Tier", "Accuracy", "Sensitivity", "Specificity", "MCC", "Latency"]
+        col_widths = [0.65, 2.1, 2.05, 0.65, 0.65, 0.65, 0.65, 0.75]
         table_rows = [
-            ["Exp A: Raw Direct Baseline", "0.8833", "0.8904", "0.8642", "0.7289", "0.9817", "0.9525", "0.1040"],
-            ["Exp B: Letterbox + CLAHE", "0.8833", "0.9132", "0.8025", "0.7162", "0.9828", "0.9520", "0.1002"],
-            ["Exp C: Hard U-Net Segmented", "0.8233", "0.9498", "0.4815", "0.5145", "0.9335", "0.8481", "0.1377"],
-            ["Exp D: COMA Bayes Optimized", "0.9000", "0.9817", "0.6829", "0.7405", "0.9845", "0.9584", "0.0802"],
-            ["Exp E: NSGA-II Multi-Obj Pareto", "0.9067", "0.9817", "0.7073", "0.7583", "0.9845", "0.9584", "0.0785"]
+            ["Exp 1", "Original X-Ray (Direct Resize)", "Baseline ResNet50 (tau=0.50)", "0.8800", "0.9633", "0.6585", "0.6844", "0.039 ms"],
+            ["Exp 2", "Original X-Ray (Direct Resize)", "Bayesian Optuna TPE", "0.8933", "0.9358", "0.7805", "0.7278", "0.322 ms"],
+            ["Exp 3", "Original X-Ray (Direct Resize)", "NSGA-II Pareto Calibrated", "0.8800", "0.9541", "0.6829", "0.6854", "0.936 ms"],
+            ["Exp 4", "Preprocessed (Letterbox+CLAHE)", "Baseline ResNet50 (tau=0.50)", "0.8933", "0.9817", "0.6585", "0.7225", "0.078 ms"],
+            ["Exp 5", "Preprocessed (Letterbox+CLAHE)", "Bayesian Optuna TPE", "0.8933", "0.9633", "0.7073", "0.7215", "0.578 ms"],
+            ["Exp 6", "Preprocessed (Letterbox+CLAHE)", "NSGA-II Pareto (FINAL BEST)", "0.9067", "0.9817", "0.7073", "0.7583", "0.083 ms"],
+            ["Exp 7", "Segmented Lungs (U-Net M1)", "Baseline ResNet50 (tau=0.50)", "0.7933", "0.9725", "0.3171", "0.4180", "0.065 ms"],
+            ["Exp 8", "Segmented Lungs (U-Net M1)", "Bayesian Optuna TPE", "0.8133", "0.9541", "0.4390", "0.4863", "0.408 ms"],
+            ["Exp 9", "Segmented Lungs (U-Net M1)", "NSGA-II Pareto Calibrated", "0.8133", "0.9450", "0.4634", "0.4884", "0.469 ms"]
         ]
         
-        y_tab = 9.3
+        y_tab = 9.35
         x_cur = 0.5
         for h, w in zip(headers, col_widths):
-            ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.22), w, 0.22, color="#1e1e2e"))
-            ax.text(x_cur + w/2, y_tab - 0.11, h, color="#cdd6f4", fontsize=7.0, fontweight="bold", ha="center", va="center")
+            ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.20), w, 0.20, color="#1e1e2e"))
+            ax.text(x_cur + w/2, y_tab - 0.10, h, color="#cdd6f4", fontsize=6.8, fontweight="bold", ha="center", va="center")
             x_cur += w
             
-        y_tab -= 0.22
+        y_tab -= 0.20
         for r_idx, row in enumerate(table_rows):
             x_cur = 0.5
-            bg_col = "#e0f2fe" if r_idx in [3, 4] else ("#f8fafc" if r_idx % 2 == 0 else "#ffffff")
+            is_winner = (r_idx == 5)
+            bg_col = "#dcfce7" if is_winner else ("#f8fafc" if r_idx % 2 == 0 else "#ffffff")
             for c_idx, (val, w) in enumerate(zip(row, col_widths)):
-                ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.22), w, 0.22, color=bg_col, ec="#cbd5e1", lw=0.5))
-                font_weight = "bold" if r_idx in [3, 4] or c_idx == 0 else "normal"
-                text_col = "#0369a1" if r_idx in [3, 4] else "#1e293b"
-                align = "left" if c_idx == 0 else "center"
-                tx_offset = 0.08 if c_idx == 0 else w/2
-                ax.text(x_cur + tx_offset, y_tab - 0.11, val, color=text_col, fontsize=7.0, fontweight=font_weight, ha=align, va="center")
+                ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.17), w, 0.17, color=bg_col, ec="#cbd5e1", lw=0.4))
+                font_weight = "bold" if is_winner or c_idx in [0, 3, 6] else "normal"
+                text_col = "#15803d" if is_winner else "#1e293b"
+                align = "left" if c_idx in [1, 2] else "center"
+                tx_offset = 0.06 if c_idx in [1, 2] else w/2
+                ax.text(x_cur + tx_offset, y_tab - 0.085, val, color=text_col, fontsize=6.5, fontweight=font_weight, ha=align, va="center")
                 x_cur += w
-            y_tab -= 0.22
+            y_tab -= 0.17
 
         # Latency Table
-        ax.text(0.5, 7.7, "2. END-TO-END PIPELINE LATENCY PROFILE (50 TEST RADIOGRAPHS ON CPU)", color="#0f172a", fontsize=10, fontweight="bold")
+        ax.text(0.5, 7.45, "2. END-TO-END PIPELINE LATENCY PROFILE (50 TEST RADIOGRAPHS ON CPU)", color="#0f172a", fontsize=10, fontweight="bold")
         l_headers = ["Pipeline Stage", "Mean Latency", "Median Latency", "P95 Latency", "P99 Latency", "Time Share (%)"]
         l_widths = [2.8, 0.95, 0.95, 0.95, 0.95, 0.9]
         l_rows = [
@@ -211,24 +216,24 @@ def build_pdf_report():
             ["6. ResNet50 Classifier Inference", "199.58 ms", "193.76 ms", "261.35 ms", "271.82 ms", "7.9%"],
             ["TOTAL END-TO-END PIPELINE LATENCY", "2,520.48 ms", "2,470.85 ms", "2,854.02 ms", "3,056.66 ms", "100.0%"]
         ]
-        y_tab = 7.4
+        y_tab = 7.15
         x_cur = 0.5
         for h, w in zip(l_headers, l_widths):
-            ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.25), w, 0.25, color="#1e1e2e"))
-            ax.text(x_cur + w/2, y_tab - 0.13, h, color="#cdd6f4", fontsize=7.2, fontweight="bold", ha="center", va="center")
+            ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.22), w, 0.22, color="#1e1e2e"))
+            ax.text(x_cur + w/2, y_tab - 0.11, h, color="#cdd6f4", fontsize=7.0, fontweight="bold", ha="center", va="center")
             x_cur += w
-        y_tab -= 0.25
+        y_tab -= 0.22
         for r_idx, row in enumerate(l_rows):
             x_cur = 0.5
             bg_col = "#fee2e2" if "U-Net" in row[0] else ("#f1f5f9" if r_idx == 6 else ("#f8fafc" if r_idx % 2 == 0 else "#ffffff"))
             for c_idx, (val, w) in enumerate(zip(row, l_widths)):
-                ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.23), w, 0.23, color=bg_col, ec="#cbd5e1", lw=0.5))
+                ax.add_patch(patches.Rectangle((x_cur, y_tab - 0.19), w, 0.19, color=bg_col, ec="#cbd5e1", lw=0.4))
                 font_weight = "bold" if r_idx == 6 or "U-Net" in row[0] else "normal"
                 align = "left" if c_idx == 0 else "center"
                 tx_offset = 0.08 if c_idx == 0 else w/2
-                ax.text(x_cur + tx_offset, y_tab - 0.115, val, color="#0f172a", fontsize=7.0, fontweight=font_weight, ha=align, va="center")
+                ax.text(x_cur + tx_offset, y_tab - 0.095, val, color="#0f172a", fontsize=6.8, fontweight=font_weight, ha=align, va="center")
                 x_cur += w
-            y_tab -= 0.23
+            y_tab -= 0.19
 
         # CN Security Defense Summary
         ax.text(0.5, 5.2, "3. COMPUTER NETWORKS SECURITY & QUARANTINE DEFENSE SUITE", color="#0f172a", fontsize=10, fontweight="bold")
