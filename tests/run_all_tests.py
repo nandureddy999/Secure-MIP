@@ -1,6 +1,6 @@
 """
 Project Cumulative Verification Test Runner.
-Executes Modules 0 through 9 in isolated subprocesses to guarantee clean memory
+Executes Modules 0 through 10 in isolated subprocesses to guarantee clean memory
 and prevent cross-module PyTorch CPU allocator heap fragmentation.
 """
 
@@ -20,13 +20,14 @@ MODULES = [
     "tests.test_module6",
     "tests.test_module7",
     "tests.test_module8",
-    "tests.test_module9"
+    "tests.test_module9",
+    "tests.test_module10"
 ]
 
 
 def run_all():
     print("=" * 70)
-    print("Secure_MIP Cumulative Verification Suite (Modules 0 to 9)")
+    print("Secure_MIP Cumulative Verification Suite (Modules 0 to 10)")
     print("=" * 70)
 
     total_suites = len(MODULES)
