@@ -114,3 +114,4 @@ This project strictly adheres to step-by-step modular progression:
 - **Module 8:** Complete System Integration
 - **Module 9:** GUI Workstation Application
 - **Module 10:** Final Scientific Evaluation & Research Report
+# Secure-MIP
