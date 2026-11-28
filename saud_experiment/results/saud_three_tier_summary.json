@@ -1,0 +1,49 @@
+{
+  "tier1_baseline": {
+    "threshold": 0.5,
+    "accuracy": 0.92,
+    "balanced_accuracy": 0.8862,
+    "sensitivity": 0.939,
+    "specificity": 0.8333,
+    "precision": 0.9625,
+    "f1_score": 0.9506,
+    "mcc": 0.7418,
+    "roc_auc": 0.9593,
+    "pr_auc": 0.9901,
+    "brier_score": 0.0633
+  },
+  "tier2_bayesian": {
+    "threshold": 0.5,
+    "accuracy": 0.88,
+    "balanced_accuracy": 0.8618,
+    "sensitivity": 0.8902,
+    "specificity": 0.8333,
+    "precision": 0.9605,
+    "f1_score": 0.9241,
+    "mcc": 0.6509,
+    "roc_auc": 0.9648,
+    "pr_auc": 0.9918,
+    "brier_score": 0.0877
+  },
+  "tier3_nsga2": {
+    "threshold": 0.1,
+    "accuracy": 0.96,
+    "balanced_accuracy": 0.9106,
+    "sensitivity": 0.9878,
+    "specificity": 0.8333,
+    "precision": 0.9643,
+    "f1_score": 0.9759,
+    "mcc": 0.8605,
+    "roc_auc": 0.9641,
+    "pr_auc": 0.9916,
+    "brier_score": 0.0839
+  },
+  "best_bayesian_params": {
+    "hidden_dim": 256,
+    "dropout": 0.15,
+    "lr": 0.008706020878304856,
+    "weight_decay": 0.0003142880890840109,
+    "label_smoothing": 0.02
+  },
+  "optimal_calibrated_threshold": 0.1
+}

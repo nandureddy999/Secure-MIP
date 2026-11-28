@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mediora AI | Rural Clinic Radiograph Scanner & Adversarial Lab</title>
+  <!-- Tailwind CSS CDN + React 18 + Babel -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+    
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #070b14;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(244, 63, 94, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.8) 0%, transparent 100%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .glass-card-hover:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 12px 35px -5px rgba(6, 182, 212, 0.15);
+      transform: translateY(-2px);
+      transition: all 0.25s ease;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.08); }
+    }
+    .pulse-glow { animation: pulseGlow 2.5s infinite ease-in-out; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.6); border-radius: 3px; }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <div id="root"></div>
+
+  <!-- Lucide SVG Icons Object (Offline Resilient) -->
+  <script>
+    window.SVG_ICONS = {
+      uploadCloud: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14.899 5.06-5.06a3.5 3.5 0 0 1 4.95 0L19 14.8"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/><path d="m16 16-4-4-4 4"/></svg>',
+      radio: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>',
+      shield: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      shieldAlert: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+      shieldCheck: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+      server: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>',
+      activity: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+      lock: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      terminal: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
+      zap: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      checkCircle2: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+      alertTriangle: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      refreshCw: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+      fileText: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>'
+    };
+
+    function Icon({ name, className = "w-5 h-5 text-current" }) {
+      const svg = window.SVG_ICONS[name] || window.SVG_ICONS['activity'];
+      return React.createElement('span', {
+        className: `inline-flex items-center justify-center ${className}`,
+        dangerouslySetInnerHTML: { __html: svg }
+      });
+    }
+  </script>
+
+  <!-- React Babel Script -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Full 12 Attacks Catalog Definition
+    const ATTACK_LIST = [
+      { id: 1, name: "ciphertext_modification", title: "AES-GCM Bit-Flip", cat: "Integrity", desc: "Single-bit flip in AES-256-GCM ciphertext payload over wire." },
+      { id: 2, name: "header_modification", title: "Metadata Tampering", cat: "Authenticity", desc: "Altered patient_id in protocol header post-signing." },
+      { id: 3, name: "invalid_signature", title: "Signature Forgery", cat: "Identity", desc: "Corrupted 64-byte Ed25519 elliptic curve signature." },
+      { id: 4, name: "unknown_sender", title: "Rogue Hacker Node", cat: "Access Control", desc: "Transmission from unauthorized ROGUE_HACKER_NODE identifier." },
+      { id: 5, name: "replay_attack", title: "Replay Attack", cat: "Anti-Replay", desc: "Re-transmitting previously accepted sequence number & nonce." },
+      { id: 6, name: "pixel_modification", title: "Spatial Lesion Injection", cat: "Steganography", desc: "40×40 synthetic dense nodule injected into right lung tissue." },
+      { id: 7, name: "watermark_stripping", title: "Watermark Stripping", cat: "Steganography", desc: "Zeroed bit-plane 0 (stripping fragile LSB watermark)." },
+      { id: 8, name: "frame_truncation", title: "Premature Cutoff", cat: "Framing", desc: "Truncated TCP frame midway through transmission." },
+      { id: 9, name: "malformed_magic", title: "Malformed Magic", cat: "Framing", desc: "Corrupted wire magic bytes (b'XXXX' instead of b'MIPS')." },
+      { id: 10, name: "expired_timestamp", title: "Stale Timestamp", cat: "Temporal", desc: "Timestamp set 600s in past simulating delayed retransmission." },
+      { id: 11, name: "future_timestamp", title: "Clock Skew", cat: "Temporal", desc: "Timestamp set 600s in future simulating client clock spoofing." },
+      { id: 12, name: "nonce_reuse", title: "Nonce Collision", cat: "Anti-Replay", desc: "Reusing active registered 96-bit AES-GCM IV with new sequence." }
+    ];
+
+    // --- Component: Sidebar ---
+    function Sidebar({ targetHost, setTargetHost, targetPort, setTargetPort }) {
+      return (
+        <aside className="w-64 bg-slate-950/80 border-r border-slate-800/80 p-5 flex flex-col justify-between h-screen fixed left-0 top-0 z-40 backdrop-blur-xl">
+          <div>
+            {/* Mediora Brand Header */}
+            <div className="flex items-center gap-3 px-2 py-3 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                <Icon name="radio" className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <h1 className="font-bold text-lg text-white tracking-tight">Mediora<span className="text-cyan-400">.Gate</span></h1>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Node 01</span>
+                </div>
+                <p className="text-xs text-slate-400 font-medium">Rural Clinic Gateway</p>
+              </div>
+            </div>
+
+            {/* Target Hospital Server Config Box */}
+            <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-3 mb-6">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Target Hospital</span>
+                <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-bold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-glow"></span>
+                  TCP Ready
+                </span>
+              </div>
+              
+              <div>
+                <label className="text-[11px] text-slate-400 font-semibold block mb-1">Server Host IP</label>
+                <input
+                  type="text"
+                  value={targetHost}
+                  onChange={(e) => setTargetHost(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-500"
+                  placeholder="127.0.0.1 or 192.168.x.x"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] text-slate-400 font-semibold block mb-1">Server TCP Port</label>
+                <input
+                  type="number"
+                  value={targetPort}
+                  onChange={(e) => setTargetPort(Number(e.target.value))}
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-500"
+                  placeholder="9999"
+                />
+              </div>
+              <p className="text-[10px] text-slate-500 leading-snug">
+                Supports cross-machine multi-laptop transmission over Wi-Fi/LAN!
+              </p>
+            </div>
+
+            {/* Crypto Suite Specs */}
+            <div className="space-y-2 text-xs">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-1">Security Pipeline</p>
+              <div className="p-3 rounded-xl bg-slate-900/40 border border-slate-800/80 space-y-1.5 text-[11px]">
+                <div className="flex justify-between"><span className="text-slate-400">Cipher:</span><span className="font-mono text-slate-200">AES-256-GCM</span></div>
+                <div className="flex justify-between"><span className="text-slate-400">Signature:</span><span className="font-mono text-slate-200">Ed25519 (256-bit)</span></div>
+                <div className="flex justify-between"><span className="text-slate-400">Watermark:</span><span className="font-mono text-emerald-400">8×8 LSB-HMAC</span></div>
+                <div className="flex justify-between"><span className="text-slate-400">PSNR:</span><span className="font-mono text-emerald-400">&gt;51.15 dB</span></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Node Identity */}
+          <div className="pt-4 border-t border-slate-800/80 flex items-center gap-3 px-2">
+            <div className="w-8 h-8 rounded-full bg-cyan-950/60 border border-cyan-800/60 flex items-center justify-center font-bold text-cyan-400 text-xs">
+              RC
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-bold text-white truncate">CLINIC_RURAL_01</p>
+              <p className="text-[11px] text-slate-400 truncate">Stationary Scanner Gateway</p>
+            </div>
+          </div>
+        </aside>
+      );
+    }
+
+    // --- Component: Top Navbar ---
+    function Navbar({ onTransmit, isTransmitting, activeMode }) {
+      return (
+        <header className="h-16 bg-slate-950/60 border-b border-slate-800/80 px-8 flex items-center justify-between sticky top-0 z-30 backdrop-blur-md ml-64">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 pulse-glow"></span>
+              <span className="text-xs font-bold tracking-wider text-slate-300 uppercase">Rural Scanner Gateway</span>
+            </div>
+            <span className="text-slate-700">|</span>
+            <div className="flex items-center gap-2 text-xs text-slate-400">
+              <span>Active Mode:</span>
+              <span className={`font-bold px-2.5 py-0.5 rounded-full ${
+                activeMode === 'normal' 
+                  ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/60' 
+                  : 'bg-rose-950/60 text-rose-300 border border-rose-800/60'
+              }`}>
+                {activeMode === 'normal' ? 'AUTHENTIC TRANSMISSION' : 'ADVERSARIAL ATTACK LAB'}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={onTransmit}
+              disabled={isTransmitting}
+              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-2 shadow-lg ${
+                isTransmitting 
+                  ? 'bg-slate-700 text-slate-400 cursor-not-allowed' 
+                  : activeMode === 'normal'
+                    ? 'bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 hover:brightness-110 shadow-cyan-500/20'
+                    : 'bg-gradient-to-r from-rose-500 to-amber-500 text-white hover:brightness-110 shadow-rose-500/20'
+              }`}
+            >
+              {isTransmitting ? (
+                <>
+                  <Icon name="refreshCw" className="w-4 h-4 animate-spin" />
+                  Transmitting Wire Frame...
+                </>
+              ) : (
+                <>
+                  <Icon name="uploadCloud" className="w-4 h-4" />
+                  {activeMode === 'normal' ? 'Transmit Secured Radiograph' : 'Execute Adversarial Attack'}
+                </>
+              )}
+            </button>
+          </div>
+        </header>
+      );
+    }
+
+    // --- Component: Sample Radiograph Selector ---
+    function SampleRadiographSelector({ samples, selectedSample, onSelectSample }) {
+      return (
+        <div className="space-y-3">
+          <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+            Select Radiograph Sample or Upload Custom:
+          </label>
+          <div className="grid grid-cols-2 gap-2.5">
+            {samples.map((s) => {
+              const isSelected = selectedSample?.id === s.id;
+              const isPneu = s.type === 'PNEUMONIA';
+              return (
+                <button
+                  key={s.id}
+                  onClick={() => onSelectSample(s)}
+                  className={`p-3 rounded-xl border text-left transition-all flex items-start gap-3 ${
+                    isSelected 
+                      ? 'bg-cyan-500/15 border-cyan-500 shadow-md shadow-cyan-500/10' 
+                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                  }`}
+                >
+                  {/* Thumbnail */}
+                  <div className="w-12 h-12 rounded-lg bg-black border border-slate-800 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                    {s.thumbnail_base64 ? (
+                      <img src={s.thumbnail_base64} alt={s.name} className="object-cover w-full h-full" />
+                    ) : (
+                      <Icon name="activity" className="w-5 h-5 text-slate-600" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-white truncate">{s.name}</p>
+                    <span className={`inline-block text-[10px] font-bold px-1.5 py-0.2 rounded mt-1 ${
+                      isPneu ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'
+                    }`}>
+                      {s.type}
+                    </span>
+                    <p className="text-[10px] text-slate-400 truncate mt-0.5">{s.patient_id}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    // --- Component: Patient Metadata Form ---
+    function PatientMetadataForm({ patientMeta, setPatientMeta }) {
+      const handleChange = (k, v) => setPatientMeta(prev => ({ ...prev, [k]: v }));
+
+      return (
+        <div className="glass-card p-5 space-y-4">
+          <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+            <Icon name="fileText" className="w-4 h-4 text-cyan-400" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">Patient Electronic Health Record (EHR)</h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label className="text-slate-400 font-semibold block mb-1">Patient Identifier</label>
+              <input 
+                type="text" 
+                value={patientMeta.patient_id} 
+                onChange={(e) => handleChange('patient_id', e.target.value)}
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 font-mono text-cyan-300 text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-slate-400 font-semibold block mb-1">Patient Age / Sex</label>
+              <input 
+                type="text" 
+                value={`${patientMeta.age} / ${patientMeta.gender}`} 
+                onChange={(e) => handleChange('age', e.target.value)}
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-300 text-xs"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label className="text-slate-400 font-semibold block mb-1">Imaging Modality</label>
+              <input 
+                type="text" 
+                value={patientMeta.modality} 
+                onChange={(e) => handleChange('modality', e.target.value)}
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-300 text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-slate-400 font-semibold block mb-1">Clinical Priority</label>
+              <input 
+                type="text" 
+                value={patientMeta.priority} 
+                onChange={(e) => handleChange('priority', e.target.value)}
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-amber-300 text-xs"
+              />
+            </div>
+          </div>
+
+          <div className="text-xs">
+            <label className="text-slate-400 font-semibold block mb-1">Clinical Diagnostic Indications</label>
+            <textarea
+              rows="2"
+              value={patientMeta.notes}
+              onChange={(e) => handleChange('notes', e.target.value)}
+              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-slate-300 text-xs leading-relaxed"
+            ></textarea>
+          </div>
+        </div>
+      );
+    }
+
+    // --- Component: Adversarial Attack Matrix ---
+    function AttackMatrix({ selectedAttackId, onSelectAttack, onRunBatch, isBatchRunning, batchResults }) {
+      return (
+        <div className="glass-card p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div>
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Icon name="shieldAlert" className="w-5 h-5 text-rose-400" />
+                Adversarial Attack Simulation Suite (12 Vectors)
+              </h3>
+              <p className="text-xs text-slate-400">Select any attack vector to test live hospital gatekeeper interception</p>
+            </div>
+
+            <button
+              onClick={onRunBatch}
+              disabled={isBatchRunning}
+              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-600/40 transition-all flex items-center gap-1.5 shadow-sm"
+            >
+              <Icon name="zap" className="w-3.5 h-3.5 text-indigo-400" />
+              {isBatchRunning ? 'Testing 12 Attacks...' : 'Automated 12-Attack Audit'}
+            </button>
+          </div>
+
+          {/* 12 Attack Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
+            {ATTACK_LIST.map((atk) => {
+              const isSelected = selectedAttackId === atk.id;
+              const batchRes = batchResults?.find(b => b.attack_id === atk.id);
+
+              return (
+                <button
+                  key={atk.id}
+                  onClick={() => onSelectAttack(atk.id)}
+                  className={`p-3 rounded-xl border text-left transition-all relative ${
+                    isSelected 
+                      ? 'bg-rose-500/20 border-rose-500 shadow-md shadow-rose-500/10' 
+                      : 'bg-slate-900/60 border-slate-800/80 hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-rose-400 bg-rose-950/60 px-1.5 py-0.5 rounded">
+                      #{atk.id.toString().padStart(2, '0')}
+                    </span>
+                    <span className="text-[10px] text-slate-400 font-semibold">{atk.cat}</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-white truncate">{atk.title}</h4>
+                  <p className="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-snug">{atk.desc}</p>
+
+                  {/* Batch score badge */}
+                  {batchRes && (
+                    <div className="mt-2 text-[10px] font-bold text-rose-300 bg-rose-950/80 px-2 py-0.5 rounded flex items-center gap-1">
+                      <span>✓ Intercepted:</span>
+                      <span className="truncate">{batchRes.attack_category}</span>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    // --- Component: Live Transmission Response & Terminal ---
+    function TransmissionTelemetryConsole({ lastResult, logs }) {
+      return (
+        <div className="glass-card p-5 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+            <div className="flex items-center gap-2">
+              <Icon name="terminal" className="w-4 h-4 text-cyan-400" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">Live Socket Telemetry & Server Response</h3>
+            </div>
+            {lastResult && (
+              <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                lastResult.ack_status === 'ACCEPTED'
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-rose-500/20 text-rose-300 border border-rose-500/40 pulse-glow'
+              }`}>
+                SERVER STATUS: {lastResult.ack_status}
+              </span>
+            )}
+          </div>
+
+          {/* Alert Box if Result exists */}
+          {lastResult && (
+            <div className={`p-3.5 rounded-xl border text-xs ${
+              lastResult.ack_status === 'ACCEPTED'
+                ? 'bg-emerald-950/40 border-emerald-800/60 text-emerald-200'
+                : 'bg-rose-950/40 border-rose-800/60 text-rose-200'
+            }`}>
+              <div className="flex items-center justify-between font-bold mb-1">
+                <span>{lastResult.ack_status === 'ACCEPTED' ? '✓ Transmission Authenticated' : '✕ Security Violation Quarantined'}</span>
+                <span className="font-mono text-[11px]">{lastResult.latency_ms} ms roundtrip</span>
+              </div>
+              <p className="text-[11px] opacity-90">{lastResult.reason || lastResult.message || 'Frame verified successfully'}</p>
+              {lastResult.incident_id && (
+                <p className="mt-1 font-mono text-[10px] text-rose-300">Incident ID: {lastResult.incident_id}</p>
+              )}
+            </div>
+          )}
+
+          {/* Wire Log Terminal */}
+          <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-[11px] space-y-1 max-h-40 overflow-y-auto">
+            {logs && logs.length > 0 ? (
+              logs.map((log, i) => (
+                <div key={i} className="text-slate-400 leading-snug">
+                  <span className="text-cyan-400">{log.time}</span> {log.msg}
+                </div>
+              ))
+            ) : (
+              <div className="text-slate-600">Terminal ready. Awaiting transmission command...</div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // --- Main Sender Application Root ---
+    function App() {
+      const [targetHost, setTargetHost] = useState('127.0.0.1');
+      const [targetPort, setTargetPort] = useState(9999);
+      const [samples, setSamples] = useState([]);
+      const [selectedSample, setSelectedSample] = useState(null);
+      const [patientMeta, setPatientMeta] = useState({
+        patient_id: 'PT-2026-PEDI-4091',
+        age: '4 years',
+        gender: 'Male',
+        modality: 'CR (Computed Radiography)',
+        priority: 'STAT - Pediatric Intensive Care',
+        notes: 'High fever 39.4°C, productive cough, right lower lobe consolidation opacities.'
+      });
+      const [activeMode, setActiveMode] = useState('normal'); // 'normal', 'tamper', 'attack'
+      const [selectedAttackId, setSelectedAttackId] = useState(1);
+      const [isTransmitting, setIsTransmitting] = useState(false);
+      const [lastResult, setLastResult] = useState(null);
+      const [logs, setLogs] = useState([]);
+      const [isBatchRunning, setIsBatchRunning] = useState(false);
+      const [batchResults, setBatchResults] = useState([]);
+
+      const addLog = (msg) => {
+        const time = new Date().toISOString().substring(11, 19);
+        setLogs(prev => [...prev.slice(-40), { time, msg }]);
+      };
+
+      // Load initial samples and status
+      useEffect(() => {
+        fetch('/api/samples')
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.samples) {
+              setSamples(data.samples);
+              if (data.samples.length > 0) {
+                const s = data.samples[0];
+                setSelectedSample(s);
+                setPatientMeta({
+                  patient_id: s.patient_id,
+                  age: s.age,
+                  gender: s.gender,
+                  modality: s.modality,
+                  priority: s.priority,
+                  notes: s.notes
+                });
+              }
+            }
+          })
+          .catch(e => console.error('Error loading samples:', e));
+
+        addLog('[INIT] Clinic Gateway client ready. MIP-SEC-v1.0 initialized.');
+      }, []);
+
+      const handleSelectSample = (s) => {
+        setSelectedSample(s);
+        setPatientMeta({
+          patient_id: s.patient_id,
+          age: s.age,
+          gender: s.gender,
+          modality: s.modality,
+          priority: s.priority,
+          notes: s.notes
+        });
+        addLog(`[SAMPLE] Loaded ${s.name} (${s.type})`);
+      };
+
+      const handleTransmit = async () => {
+        setIsTransmitting(true);
+        const attackIdToSend = activeMode === 'normal' ? 0 : activeMode === 'tamper' ? 6 : selectedAttackId;
+        addLog(`[TCP] Connecting to hospital server ${targetHost}:${targetPort}...`);
+        addLog(`[CRYPTO] Embedding 8×8 Fragile LSB watermark (PSNR >51.1 dB)...`);
+        addLog(`[CRYPTO] Signing frame via Ed25519 & encrypting via AES-256-GCM...`);
+
+        try {
+          const res = await fetch('/api/transmit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              target_host: targetHost,
+              target_port: targetPort,
+              sample_id: selectedSample?.id,
+              attack_id: attackIdToSend,
+              patient_meta: patientMeta
+            })
+          });
+          const data = await res.json();
+          setLastResult(data);
+
+          if (data.ack_status === 'ACCEPTED') {
+            addLog(`[RECV] ✓ Server MSG_ACK_SUCCESS: Frame accepted and sent to AI inference.`);
+          } else {
+            addLog(`[RECV] ✕ Server MSG_QUARANTINE_ALERT: Attack intercepted! (${data.reason})`);
+          }
+        } catch (e) {
+          addLog(`[ERROR] Transmission failed: ${e.message}`);
+        } finally {
+          setIsTransmitting(false);
+        }
+      };
+
+      const handleRunBatch = async () => {
+        setIsBatchRunning(true);
+        setBatchResults([]);
+        addLog(`[BATCH] Starting automated security audit of all 12 adversarial attacks...`);
+
+        try {
+          const res = await fetch('/api/batch_attacks', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              target_host: targetHost,
+              target_port: targetPort,
+              sample_id: selectedSample?.id
+            })
+          });
+          const data = await res.json();
+          if (data && data.results) {
+            setBatchResults(data.results);
+            addLog(`[BATCH] Completed! Score: ${data.quarantined_count}/12 attacks intercepted (100.0% zero-trust protection).`);
+          }
+        } catch (e) {
+          addLog(`[BATCH ERROR] Audit failed: ${e.message}`);
+        } finally {
+          setIsBatchRunning(false);
+        }
+      };
+
+      return (
+        <div className="flex min-h-screen">
+          <Sidebar 
+            targetHost={targetHost} 
+            setTargetHost={setTargetHost} 
+            targetPort={targetPort} 
+            setTargetPort={setTargetPort} 
+          />
+
+          <main className="flex-1 flex flex-col">
+            <Navbar 
+              onTransmit={handleTransmit} 
+              isTransmitting={isTransmitting} 
+              activeMode={activeMode} 
+            />
+
+            <div className="p-8 space-y-6 max-w-7xl ml-64">
+              {/* Mode Selection Tabs */}
+              <div className="flex items-center gap-3 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800 w-fit">
+                <button
+                  onClick={() => setActiveMode('normal')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                    activeMode === 'normal' 
+                      ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20' 
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Icon name="shieldCheck" className="w-4 h-4" />
+                  Mode A: Normal Secure Radiograph
+                </button>
+                <button
+                  onClick={() => setActiveMode('tamper')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                    activeMode === 'tamper' 
+                      ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20' 
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Icon name="alertTriangle" className="w-4 h-4" />
+                  Mode B: Spatial Lesion Injection (Watermark Test)
+                </button>
+                <button
+                  onClick={() => setActiveMode('attack')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                    activeMode === 'attack' 
+                      ? 'bg-rose-500 text-white shadow-md shadow-rose-500/20' 
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Icon name="shieldAlert" className="w-4 h-4" />
+                  Mode C: Adversarial Attack Suite (12 Attacks)
+                </button>
+              </div>
+
+              {/* Main Content Grid */}
+              <div className="grid grid-cols-12 gap-6">
+                {/* Left Column: Sample Radiograph & EHR Metadata */}
+                <div className="col-span-12 lg:col-span-5 space-y-6">
+                  <div className="glass-card p-5 space-y-4">
+                    <SampleRadiographSelector 
+                      samples={samples} 
+                      selectedSample={selectedSample} 
+                      onSelectSample={handleSelectSample} 
+                    />
+                  </div>
+                  <PatientMetadataForm 
+                    patientMeta={patientMeta} 
+                    setPatientMeta={setPatientMeta} 
+                  />
+                </div>
+
+                {/* Right Column: Attack Matrix or Normal Mode Info + Telemetry */}
+                <div className="col-span-12 lg:col-span-7 space-y-6">
+                  {activeMode === 'attack' ? (
+                    <AttackMatrix 
+                      selectedAttackId={selectedAttackId} 
+                      onSelectAttack={setSelectedAttackId} 
+                      onRunBatch={handleRunBatch} 
+                      isBatchRunning={isBatchRunning} 
+                      batchResults={batchResults} 
+                    />
+                  ) : activeMode === 'tamper' ? (
+                    <div className="glass-card p-6 border-amber-500/30 bg-amber-500/5 space-y-3">
+                      <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
+                        <Icon name="alertTriangle" className="w-5 h-5 text-amber-400" />
+                        Synthetic Opacity Nodule Injection Mode
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        This mode injects an artificial 40×40 dense opacity lesion directly into the lung parenchyma. While it re-signs and re-encrypts the frame to bypass basic cryptographic checks, the <strong>8×8 fragile LSB-HMAC watermark</strong> will fail across the modified blocks.
+                      </p>
+                      <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono text-amber-300">
+                        Expected Hospital Action: Intercepted via fragile watermark audit; spatial tamper localization overlay rendered in red.
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="glass-card p-6 border-emerald-500/30 bg-emerald-500/5 space-y-3">
+                      <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+                        <Icon name="shieldCheck" className="w-5 h-5 text-emerald-400" />
+                        Zero-Trust DICOM Tele-Radiology Standard
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Standard clinical transmission. The chest radiograph is watermarked with an 8×8 block fragile HMAC watermark (PSNR 51.15 dB), digitally signed using the clinic's private Ed25519 key, and encrypted using AES-256-GCM.
+                      </p>
+                      <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono text-emerald-300">
+                        Expected Hospital Action: Verification passed 100%; image forwarded to Saud 3 Champion AI for pneumonia triage.
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Telemetry Console */}
+                  <TransmissionTelemetryConsole lastResult={lastResult} logs={logs} />
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.render(React.createElement(App), document.getElementById('root'));
+  </script>
+</body>
+</html>

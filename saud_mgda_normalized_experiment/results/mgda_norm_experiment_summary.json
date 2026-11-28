@@ -1,0 +1,245 @@
+{
+  "experiment_name": "saud_mgda_normalized_hybrid_loss",
+  "best_epoch": 5,
+  "optimal_threshold": 0.1,
+  "standard_threshold_metrics": {
+    "accuracy": 0.9,
+    "precision": 0.9865,
+    "sensitivity": 0.8902,
+    "specificity": 0.9444,
+    "f1_score": 0.9359,
+    "mcc": 0.7311,
+    "roc_auc": 0.9614,
+    "brier_score": 0.0859,
+    "clinical_loss_5to1": 0.46,
+    "confusion_matrix": {
+      "tn": 17,
+      "fp": 1,
+      "fn": 9,
+      "tp": 73
+    }
+  },
+  "calibrated_threshold_metrics": {
+    "accuracy": 0.88,
+    "precision": 0.907,
+    "sensitivity": 0.9512,
+    "specificity": 0.5556,
+    "f1_score": 0.9286,
+    "mcc": 0.5611,
+    "roc_auc": 0.9614,
+    "brier_score": 0.0859,
+    "clinical_loss_5to1": 0.28,
+    "confusion_matrix": {
+      "tn": 10,
+      "fp": 8,
+      "fn": 4,
+      "tp": 78
+    }
+  },
+  "comparison_table": [
+    {
+      "Metric": "Accuracy",
+      "SAUD Exp 10 Baseline (WCE)": "0.9200",
+      "Original MGDA (Unnormalized)": "0.9200",
+      "New Normalized MGDA (tau=0.500)": "0.9000",
+      "New Normalized MGDA (tau* Calibrated)": "0.8800"
+    },
+    {
+      "Metric": "Sensitivity (Recall)",
+      "SAUD Exp 10 Baseline (WCE)": "0.9390",
+      "Original MGDA (Unnormalized)": "0.9268",
+      "New Normalized MGDA (tau=0.500)": "0.8902",
+      "New Normalized MGDA (tau* Calibrated)": "0.9512"
+    },
+    {
+      "Metric": "Specificity",
+      "SAUD Exp 10 Baseline (WCE)": "0.8333",
+      "Original MGDA (Unnormalized)": "0.8889",
+      "New Normalized MGDA (tau=0.500)": "0.9444",
+      "New Normalized MGDA (tau* Calibrated)": "0.5556"
+    },
+    {
+      "Metric": "Precision",
+      "SAUD Exp 10 Baseline (WCE)": "0.9625",
+      "Original MGDA (Unnormalized)": "0.9744",
+      "New Normalized MGDA (tau=0.500)": "0.9865",
+      "New Normalized MGDA (tau* Calibrated)": "0.9070"
+    },
+    {
+      "Metric": "F1-Score",
+      "SAUD Exp 10 Baseline (WCE)": "0.9506",
+      "Original MGDA (Unnormalized)": "0.9500",
+      "New Normalized MGDA (tau=0.500)": "0.9359",
+      "New Normalized MGDA (tau* Calibrated)": "0.9286"
+    },
+    {
+      "Metric": "ROC-AUC",
+      "SAUD Exp 10 Baseline (WCE)": "0.9593",
+      "Original MGDA (Unnormalized)": "0.9560",
+      "New Normalized MGDA (tau=0.500)": "0.9614",
+      "New Normalized MGDA (tau* Calibrated)": "0.9614"
+    },
+    {
+      "Metric": "MCC",
+      "SAUD Exp 10 Baseline (WCE)": "0.7418",
+      "Original MGDA (Unnormalized)": "0.7565",
+      "New Normalized MGDA (tau=0.500)": "0.7311",
+      "New Normalized MGDA (tau* Calibrated)": "0.5611"
+    },
+    {
+      "Metric": "False Positives (FP)",
+      "SAUD Exp 10 Baseline (WCE)": "3",
+      "Original MGDA (Unnormalized)": "2",
+      "New Normalized MGDA (tau=0.500)": "1",
+      "New Normalized MGDA (tau* Calibrated)": "8"
+    },
+    {
+      "Metric": "False Negatives (FN)",
+      "SAUD Exp 10 Baseline (WCE)": "5",
+      "Original MGDA (Unnormalized)": "6",
+      "New Normalized MGDA (tau=0.500)": "9",
+      "New Normalized MGDA (tau* Calibrated)": "4"
+    },
+    {
+      "Metric": "Clinical Loss (5:1 Penalty)",
+      "SAUD Exp 10 Baseline (WCE)": "0.2800",
+      "Original MGDA (Unnormalized)": "0.3200",
+      "New Normalized MGDA (tau=0.500)": "0.4600",
+      "New Normalized MGDA (tau* Calibrated)": "0.2800"
+    }
+  ],
+  "training_history": [
+    {
+      "epoch": 1,
+      "wce_loss": 0.8017,
+      "focal_loss": 0.643,
+      "lambda_mean": 0.9375,
+      "lambda_min": 0.5,
+      "lambda_max": 1.0,
+      "cos_sim_mean": 0.7522,
+      "val_accuracy": 0.825,
+      "val_mcc": 0.5253
+    },
+    {
+      "epoch": 2,
+      "wce_loss": 0.8988,
+      "focal_loss": 0.7864,
+      "lambda_mean": 0.5558,
+      "lambda_min": 0.0,
+      "lambda_max": 1.0,
+      "cos_sim_mean": 0.2752,
+      "val_accuracy": 0.825,
+      "val_mcc": 0.5253
+    },
+    {
+      "epoch": 3,
+      "wce_loss": 0.1148,
+      "focal_loss": 0.085,
+      "lambda_mean": 0.3879,
+      "lambda_min": 0.0,
+      "lambda_max": 1.0,
+      "cos_sim_mean": 0.2873,
+      "val_accuracy": 0.8,
+      "val_mcc": 0.4984
+    },
+    {
+      "epoch": 4,
+      "wce_loss": 0.2083,
+      "focal_loss": 0.1342,
+      "lambda_mean": 0.3321,
+      "lambda_min": 0.0266,
+      "lambda_max": 0.9864,
+      "cos_sim_mean": 0.1199,
+      "val_accuracy": 0.8,
+      "val_mcc": 0.529
+    },
+    {
+      "epoch": 5,
+      "wce_loss": 0.0643,
+      "focal_loss": 0.0149,
+      "lambda_mean": 0.0833,
+      "lambda_min": 0.0,
+      "lambda_max": 0.1958,
+      "cos_sim_mean": -0.7302,
+      "val_accuracy": 0.825,
+      "val_mcc": 0.5742
+    },
+    {
+      "epoch": 6,
+      "wce_loss": 0.2229,
+      "focal_loss": 0.105,
+      "lambda_mean": 0.2462,
+      "lambda_min": 0.0,
+      "lambda_max": 1.0,
+      "cos_sim_mean": -0.2661,
+      "val_accuracy": 0.8,
+      "val_mcc": 0.4984
+    },
+    {
+      "epoch": 7,
+      "wce_loss": 0.0286,
+      "focal_loss": 0.0025,
+      "lambda_mean": 0.1318,
+      "lambda_min": 0.0111,
+      "lambda_max": 0.3079,
+      "cos_sim_mean": -0.8714,
+      "val_accuracy": 0.8,
+      "val_mcc": 0.4984
+    },
+    {
+      "epoch": 8,
+      "wce_loss": 0.065,
+      "focal_loss": 0.0265,
+      "lambda_mean": 0.2894,
+      "lambda_min": 0.0,
+      "lambda_max": 1.0,
+      "cos_sim_mean": -0.2652,
+      "val_accuracy": 0.825,
+      "val_mcc": 0.5742
+    },
+    {
+      "epoch": 9,
+      "wce_loss": 0.0712,
+      "focal_loss": 0.0367,
+      "lambda_mean": 0.3287,
+      "lambda_min": 0.0,
+      "lambda_max": 1.0,
+      "cos_sim_mean": -0.1199,
+      "val_accuracy": 0.775,
+      "val_mcc": 0.4871
+    },
+    {
+      "epoch": 10,
+      "wce_loss": 0.0262,
+      "focal_loss": 0.0029,
+      "lambda_mean": 0.1451,
+      "lambda_min": 0.0009,
+      "lambda_max": 0.4325,
+      "cos_sim_mean": -0.9403,
+      "val_accuracy": 0.8,
+      "val_mcc": 0.529
+    },
+    {
+      "epoch": 11,
+      "wce_loss": 0.0249,
+      "focal_loss": 0.0027,
+      "lambda_mean": 0.1921,
+      "lambda_min": 0.0095,
+      "lambda_max": 0.5018,
+      "cos_sim_mean": -0.9848,
+      "val_accuracy": 0.825,
+      "val_mcc": 0.5742
+    },
+    {
+      "epoch": 12,
+      "wce_loss": 0.0377,
+      "focal_loss": 0.0094,
+      "lambda_mean": 0.1299,
+      "lambda_min": 0.0021,
+      "lambda_max": 0.485,
+      "cos_sim_mean": -0.809,
+      "val_accuracy": 0.825,
+      "val_mcc": 0.5742
+    }
+  ]
+}

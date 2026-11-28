@@ -1,0 +1,11 @@
+Metric,SAUD Exp 10 Baseline (WCE),Original MGDA (Unnormalized),New Normalized MGDA (tau=0.500),New Normalized MGDA (tau* Calibrated)
+Accuracy,0.9200,0.9200,0.9000,0.8800
+Sensitivity (Recall),0.9390,0.9268,0.8902,0.9512
+Specificity,0.8333,0.8889,0.9444,0.5556
+Precision,0.9625,0.9744,0.9865,0.9070
+F1-Score,0.9506,0.9500,0.9359,0.9286
+ROC-AUC,0.9593,0.9560,0.9614,0.9614
+MCC,0.7418,0.7565,0.7311,0.5611
+False Positives (FP),3,2,1,8
+False Negatives (FN),5,6,9,4
+Clinical Loss (5:1 Penalty),0.2800,0.3200,0.4600,0.2800

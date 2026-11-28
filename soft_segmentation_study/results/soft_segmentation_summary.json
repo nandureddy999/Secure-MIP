@@ -1,0 +1,61 @@
+{
+  "execution_time_seconds": 274.21,
+  "dataset_statistics": {
+    "raw_images": 5856,
+    "pruned_images": 487,
+    "retained_images": 5369,
+    "test_samples_evaluated": 100
+  },
+  "saud_pipeline_metrics": {
+    "threshold": 0.12,
+    "accuracy": 0.91,
+    "balanced_accuracy": 0.8801,
+    "sensitivity": 0.9268,
+    "specificity": 0.8333,
+    "precision": 0.962,
+    "f1_score": 0.9441,
+    "mcc": 0.717,
+    "roc_auc": 0.9654,
+    "pr_auc": 0.9919,
+    "brier_score": 0.1328,
+    "confusion_matrix": {
+      "tn": 15,
+      "fp": 3,
+      "fn": 6,
+      "tp": 76
+    }
+  },
+  "three_way_comparison": [
+    {
+      "Model": "1. Hard U-Net Segmented (Secure_MIP Exp C)",
+      "Deduplication": "32 exact duplicates",
+      "Segmentation": "Hard Binary Mask (alpha=0.0)",
+      "Accuracy": 0.8233,
+      "Sensitivity": 0.9498,
+      "Specificity": 0.4815,
+      "MCC": 0.5145,
+      "Conclusion": "Severe drop: hard mask clipped peripheral pneumonia opacities."
+    },
+    {
+      "Model": "2. Saud Pipeline (Soft Dilated Mask)",
+      "Deduplication": "487 exact & near duplicates",
+      "Segmentation": "Soft Mask (alpha=0.20) + 15px Dilation",
+      "Accuracy": 0.91,
+      "Sensitivity": 0.9268,
+      "Specificity": 0.8333,
+      "MCC": 0.717,
+      "Conclusion": "High Specificity & MCC recovered! Soft masking preserves peripheral opacities."
+    },
+    {
+      "Model": "3. Letterbox + CLAHE + NSGA-II (Secure_MIP Exp 6)",
+      "Deduplication": "32 exact duplicates + Patient Grouped",
+      "Segmentation": "None (Full Thorax Letterboxed 0.07% distortion)",
+      "Accuracy": 0.9067,
+      "Sensitivity": 0.9817,
+      "Specificity": 0.7073,
+      "MCC": 0.7583,
+      "Conclusion": "Top overall clinical model: 0.083ms latency, zero anatomical loss."
+    }
+  ],
+  "key_scientific_takeaway": "When soft masking (alpha=0.20) and morphological dilation (+15px) are used instead of hard binary masking, the classifier no longer suffers from peripheral pneumonia clipping. Specificity and MCC jump back up to high clinical levels!"
+}

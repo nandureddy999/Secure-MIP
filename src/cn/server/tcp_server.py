@@ -44,13 +44,15 @@ class SecureTransmissionServer:
         port: int = 9999,
         verifier: Optional[TransmissionVerifier] = None,
         quarantine_manager: Optional[QuarantineManager] = None,
-        on_valid_image_callback: Optional[Callable[[np.ndarray, Dict[str, Any]], None]] = None
+        on_valid_image_callback: Optional[Callable[[np.ndarray, Dict[str, Any]], None]] = None,
+        on_quarantine_callback: Optional[Callable[[Dict[str, Any], Optional[np.ndarray], Optional[np.ndarray]], None]] = None
     ):
         self.host = host
         self.port = port
         self.verifier = verifier
         self.quarantine_manager = quarantine_manager or QuarantineManager()
         self.on_valid_image_callback = on_valid_image_callback
+        self.on_quarantine_callback = on_quarantine_callback
 
         self.server_socket: Optional[socket.socket] = None
         self.is_running = False
@@ -156,6 +158,12 @@ class SecureTransmissionServer:
                     tamper_heatmap=heatmap
                 )
 
+                if self.on_quarantine_callback:
+                    try:
+                        self.on_quarantine_callback(incident_info, image_np, heatmap)
+                    except Exception as cb_err:
+                        pass
+
                 alert_header = {
                     "status": "QUARANTINED",
                     "incident_id": incident_info["incident_id"],
@@ -179,6 +187,11 @@ class SecureTransmissionServer:
                 header={"error": err_type},
                 client_address=client_addr_str
             )
+            if self.on_quarantine_callback:
+                try:
+                    self.on_quarantine_callback(incident_info, None, None)
+                except Exception:
+                    pass
             alert_header = {
                 "status": "QUARANTINED",
                 "incident_id": incident_info["incident_id"],
@@ -198,6 +211,11 @@ class SecureTransmissionServer:
                 raw_frame_bytes=raw_frame_bytes,
                 client_address=client_addr_str
             )
+            if self.on_quarantine_callback:
+                try:
+                    self.on_quarantine_callback(incident_info, None, None)
+                except Exception:
+                    pass
             alert_header = {
                 "status": "QUARANTINED",
                 "incident_id": incident_info["incident_id"],

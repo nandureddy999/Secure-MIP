@@ -1,0 +1,46 @@
+{
+  "experiment_name": "saud_mgda_normalized_hybrid_loss",
+  "experiment_id": "Exp_10_MGDA_Normalized",
+  "baseline_experiment": "SAUD Experiment 10 (Tier 1 Baseline)",
+  "modifications_introduced": [
+    "Running EMA Commensurate Gradient Normalization before MGDA solver to eliminate 10x scale disparity",
+    "Alpha-Balanced Focal Loss (alpha=[1.83, 0.69], gamma=2.0) to directly penalize minority class errors",
+    "Dual threshold reporting: standard tau=0.500 and clinically calibrated tau* under 5:1 asymmetric cost"
+  ],
+  "dataset": {
+    "manifest_file": "saud_experiment/saud_dataset_manifest.csv",
+    "features_cache": "saud_experiment/saud_features_cache.pt",
+    "split_sizes": {
+      "train": 120,
+      "val": 40,
+      "test": 100
+    },
+    "preprocessing": "SaudSoftSegmenter (alpha=0.20, dilation=15px)",
+    "data_augmentation": false
+  },
+  "architecture": {
+    "backbone": "ResNet50 (Frozen ImageNet weights)",
+    "head": "DynamicHead (Dropout 0.30 -> Linear 2048x512 -> BatchNorm1d -> ReLU -> Dropout 0.20 -> Linear 512x2)"
+  },
+  "loss_optimization": {
+    "loss_1": "Weighted Cross-Entropy (WCE, weights=[1.83, 0.69])",
+    "loss_2": "Alpha-Balanced Focal Loss (alpha=[1.83, 0.69], gamma=2.0)",
+    "gradient_balancing": "Commensurate Running-EMA Normalized MGDA Minimum-Norm Solver",
+    "ema_momentum": 0.90
+  },
+  "training_parameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.005,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "epochs": 12,
+    "random_seed": 42
+  },
+  "evaluation": {
+    "test_set_size": 100,
+    "operating_thresholds": {
+      "standard": 0.500,
+      "clinical_calibrated_5to1": "dynamic_val_search"
+    }
+  }
+}

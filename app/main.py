@@ -8,6 +8,8 @@ Supports:
 """
 
 import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 import argparse
 from app.gui.main_window import SecureMIPWorkstation
 

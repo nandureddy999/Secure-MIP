@@ -50,7 +50,7 @@
       "expected_defense": "Sequence number monotonicity / nonce reuse rejection",
       "quarantined": true,
       "detected_category": "nonce_reuse",
-      "violation_reason": "Nonce reuse detected: nonce 1edfc8064d7258fe50dd9dba has already been processed.",
+      "violation_reason": "Nonce reuse detected: nonce 80e6e0ba6bb3c019250fd5a5 has already been processed.",
       "test_passed": true
     },
     {
@@ -120,7 +120,7 @@
       "expected_defense": "Nonce collision detection in replay protector",
       "quarantined": true,
       "detected_category": "nonce_reuse",
-      "violation_reason": "Nonce reuse detected: nonce bbeed96029ceaaa451fea652 has already been processed.",
+      "violation_reason": "Nonce reuse detected: nonce 524a0d063cdb330b8573a58c has already been processed.",
       "test_passed": true
     }
   ]

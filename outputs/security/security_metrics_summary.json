@@ -8,8 +8,8 @@
     "cipher": "AES-256-GCM (AEAD)",
     "signature": "Ed25519",
     "integrity_digest": "SHA-256",
-    "encryption_latency_ms": 142.34,
-    "decryption_latency_ms": 159.76
+    "encryption_latency_ms": 70.14,
+    "decryption_latency_ms": 78.47
   },
   "watermarking": {
     "technique": "Fragile 8x8 Spatial LSB-HMAC",

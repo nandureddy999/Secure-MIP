@@ -23,10 +23,12 @@ data/raw/*
 data/corrected/*
 data/processed/*
 data/quarantine/*
+outputs/security/live_server_quarantine/*
 !data/raw/.gitkeep
 !data/corrected/.gitkeep
 !data/processed/.gitkeep
 !data/quarantine/.gitkeep
+!outputs/security/live_server_quarantine/.gitkeep
 *.zip
 *.tar.gz
 *.tgz

@@ -97,7 +97,7 @@ def generate_tamper_localization_figure(
     axes[3].set_title("D: Fragile LSB-HMAC Localization\n(Exact 8x8 Tampered Blocks)", fontsize=12, fontweight="bold", color="#e41a1c")
     axes[3].axis("off")
 
-    plt.tight_layout()
+    plt.tight_layout(pad=2.0)
     out_path = out_dir / "watermark_tamper_localization.png"
     plt.savefig(out_path, dpi=300)
     plt.close("all")

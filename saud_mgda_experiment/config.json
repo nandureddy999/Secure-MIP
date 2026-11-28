@@ -1,0 +1,93 @@
+{
+  "experiment_name": "saud_mgda_hybrid_loss",
+  "baseline_experiment": "SAUD Experiment 10 (Tier 1 Baseline)",
+  "baseline_source_file": "saud_experiment/optimize_saud_pipeline.py",
+  "isolated_methodological_difference": "Loss optimization mechanism: Dynamic MGDA balancing of Weighted Cross-Entropy Loss (WCE) and Focal Loss instead of WCE alone",
+  "dataset": {
+    "manifest_path": "saud_experiment/saud_dataset_manifest.csv",
+    "subsampled_splits": {
+      "train_samples": 120,
+      "val_samples": 40,
+      "test_samples": 100
+    },
+    "random_seed": 42
+  },
+  "preprocessing": {
+    "technique": "Soft Masking + Morphological Dilation",
+    "segmenter": "SaudSoftSegmenter",
+    "dilation_iterations": 2,
+    "dilation_kernel": "5x5 ellipse (+15px border expansion)",
+    "alpha_background_context": 0.20,
+    "letterbox_size": [256, 256],
+    "target_cnn_size": [224, 224],
+    "data_augmentation": false,
+    "data_augmentation_flag": "is_training=False (Disabled for pure scientific comparison)"
+  },
+  "model": {
+    "backbone": "resnet50",
+    "pretrained": true,
+    "weights": "IMAGENET1K_V2",
+    "feature_dim": 2048,
+    "head": {
+      "type": "SaudClassificationHead / DynamicHead",
+      "in_features": 2048,
+      "hidden_dim": 512,
+      "num_classes": 2,
+      "dropout": 0.30,
+      "activation": "ReLU",
+      "batch_norm": true
+    },
+    "initialization_seed": 42
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.005,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "epochs": 12,
+    "early_stopping": false
+  },
+  "loss_configuration": {
+    "loss_1_wce": {
+      "name": "Weighted Cross-Entropy Loss (WCE)",
+      "class_weights": [1.83, 0.69],
+      "formula": "-w_y * log(p_y)",
+      "reduction": "mean"
+    },
+    "loss_2_focal": {
+      "name": "Focal Loss",
+      "gamma": 2.0,
+      "alpha": null,
+      "formula": "-(1 - p_t)^2 * log(p_t)",
+      "reduction": "mean",
+      "rationale": "Alpha is set to None so Focal Loss does not introduce secondary class reweighting; Gamma=2.0 focuses on hard-to-classify samples"
+    }
+  },
+  "mgda_optimization": {
+    "algorithm": "Multi-Gradient Descent Algorithm (Analytical 2-Objective Minimum-Norm)",
+    "objective": "min_{0 <= lambda <= 1} || lambda * g1 + (1 - lambda) * g2 ||^2",
+    "gradients": {
+      "g1": "grad_theta L_WCE",
+      "g2": "grad_theta L_Focal"
+    },
+    "lambda_formula": "lambda* = ( ||g2||^2 - <g1, g2> ) / ||g1 - g2||^2, constrained to [0, 1]",
+    "gradient_combination": "g_combined = lambda * g1 + (1 - lambda) * g2",
+    "update_frequency": "Calculated dynamically per batch; exactly 1 optimizer update per batch"
+  },
+  "evaluation": {
+    "test_samples": 100,
+    "operating_threshold": 0.50,
+    "metrics": [
+      "accuracy",
+      "precision",
+      "recall_sensitivity",
+      "specificity",
+      "f1_score",
+      "roc_auc",
+      "mcc",
+      "false_positives",
+      "false_negatives",
+      "confusion_matrix"
+    ]
+  }
+}

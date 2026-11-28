@@ -1,0 +1,10 @@
+Metric,SAUD Experiment 10 Baseline,New MGDA Experiment
+Accuracy,0.9200,0.9200
+Precision,0.9625,0.9744
+Recall / Sensitivity,0.9390,0.9268
+Specificity,0.8333,0.8889
+F1-score,0.9506,0.9500
+ROC-AUC,0.9593,0.9560
+MCC,0.7418,0.7565
+False Positives,3,2
+False Negatives,5,6

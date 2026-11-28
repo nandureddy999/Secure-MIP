@@ -2,7 +2,7 @@
 ## Integrated Digital Image Processing, Optimization, and Computer Networks Workstation for Pneumonia Diagnosis
 > **Report Status:** FINAL AUTHORIZED EVALUATION (Module 10)  
 > **Dataset:** Kaggle `paultimothymooney/chest-xray-pneumonia` (Audited: 5,824 Unique Radiographs)  
-> **Platform:** Windows-11-10.0.26300-SP0 | Python 3.13.7 | PyTorch 2.15.0+cpu (CPU)  
+> **Platform:** Linux-7.1.8-200.fc44.x86_64-x86_64-with-glibc2.43 | Python 3.14.6 | PyTorch 2.15.0+cpu (CPU)  
 > **Random Seeds Evaluated:** `[42, 43, 44]` | **Date:** November 2026
 
 ---

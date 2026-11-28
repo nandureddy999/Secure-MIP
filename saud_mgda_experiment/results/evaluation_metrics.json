@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.92,
+  "precision": 0.9744,
+  "sensitivity": 0.9268,
+  "specificity": 0.8889,
+  "f1_score": 0.95,
+  "roc_auc": 0.956,
+  "mcc": 0.7565,
+  "confusion_matrix": {
+    "tn": 16,
+    "fp": 2,
+    "fn": 6,
+    "tp": 76
+  }
+}

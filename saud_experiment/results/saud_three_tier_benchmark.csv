@@ -1,0 +1,4 @@
+Model_Tier,Optimization,Operating_Threshold,Accuracy,Sensitivity,Specificity,Precision,F1_Score,MCC,Latency_ms,Clinical_Loss_5to1
+Saud 1: Baseline Soft Segmented (Standard),"None (Standard Head, tau=0.50)",0.500,0.92,0.939,0.8333,0.9625,0.9506,0.7418,0.9818,0.28
+Saud 2: Bayesian Optimized Soft Segmented,"Optuna TPE (Dim=256, Drop=0.15, tau=0.50)",0.500,0.88,0.8902,0.8333,0.9605,0.9241,0.6509,0.3845,0.48
+Saud 3: NSGA-II Pareto Calibrated (TOP),"NSGA-II Pareto (tau*=0.100, 40% Pruned, FP16)",0.100,0.96,0.9878,0.8333,0.9643,0.9759,0.8605,0.511,0.08

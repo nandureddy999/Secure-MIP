@@ -1,0 +1,6 @@
+Pipeline,Preprocessing,Optimization,Accuracy,Sensitivity,Specificity,MCC,Latency_ms
+Secure_MIP Exp C (Hard Segmented),Hard Binary Mask (alpha=0.0),Baseline,0.8233,0.9498,0.4815,0.5145,0.184
+Saud 1: Baseline (Soft Segmented),Soft Mask (alpha=0.20) + 15px Dilation,Baseline (tau=0.50),0.92,0.939,0.8333,0.7418,0.9818
+Saud 2: Bayesian Tuned (Soft Segmented),Soft Mask (alpha=0.20) + 15px Dilation,Optuna TPE,0.88,0.8902,0.8333,0.6509,0.3845
+Saud 3: NSGA-II Pareto (Soft Segmented),Soft Mask (alpha=0.20) + 15px Dilation,"NSGA-II (tau*=0.100, Pruned, FP16)",0.96,0.9878,0.8333,0.8605,0.511
+Secure_MIP Exp 6: Top Overall Model,Letterbox + CLAHE (0.07% distortion),"NSGA-II (tau*=0.570, Pruned, FP16)",0.9067,0.9817,0.7073,0.7583,0.083
